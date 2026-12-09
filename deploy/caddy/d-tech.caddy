@@ -1,0 +1,13 @@
+# Situs utama D-Tech → container Next.js (alias `dtech` di jaringan dwarunk_default).
+www.d-tech.works {
+	redir https://d-tech.works{uri} permanent
+}
+
+d-tech.works {
+	encode zstd gzip
+	reverse_proxy dtech:3000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

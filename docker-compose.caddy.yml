@@ -1,0 +1,21 @@
+# Mode "numpang" di VPS D-Warunk: Caddy milik deploy/staging D-Warunk yang memegang port 80/443
+# dan meneruskan d-tech.works ke container ini lewat jaringan docker `dwarunk_default`.
+#   docker compose -f docker-compose.caddy.yml up -d --build
+# Blok situs Caddy: deploy/caddy/d-tech.caddy → salin ke /opt/d-warunk/deploy/staging/sites/
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN:-d-tech.works}
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 256m
+    networks:
+      dwarunk:
+        aliases: [dtech]
+
+networks:
+  dwarunk:
+    name: dwarunk_default
+    external: true
