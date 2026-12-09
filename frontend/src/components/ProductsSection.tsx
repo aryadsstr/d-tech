@@ -58,15 +58,29 @@ export default function ProductsSection() {
                   ))}
                 </ul>
 
-                {p.features?.length ? (
-                  <Link
-                    href={`/projects/${p.slug}`}
-                    className="group mt-8 inline-flex items-center gap-2 font-semibold text-primary"
-                  >
-                    Read the case study
-                    <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </Link>
-                ) : null}
+                <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+                  {p.features?.length ? (
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="group inline-flex items-center gap-2 font-semibold text-primary"
+                    >
+                      Read the case study
+                      <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </Link>
+                  ) : null}
+                  {p.links?.map((l) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener"
+                      className="group inline-flex items-center gap-2 font-semibold text-light/80 hover:text-primary"
+                    >
+                      {l.label}
+                      <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div className={i % 2 ? "lg:order-1" : ""}>{visuals[p.slug]}</div>

@@ -30,6 +30,13 @@ export type Project = {
   /** Komponen sistem (ditampilkan sebagai diagram arsitektur sederhana). */
   architecture?: { layer: string; items: string[] }[];
   links?: { label: string; href: string }[];
+  /** Data tambahan untuk structured data (schema.org SoftwareApplication) & meta keywords. */
+  seo?: {
+    alternateName?: string[];
+    applicationCategory?: string;
+    operatingSystem?: string;
+    keywords?: string[];
+  };
 };
 
 export const projects: Project[] = [
@@ -46,6 +53,13 @@ export const projects: Project[] = [
     status: "Pilot · Bandung area",
     platforms: ["Android · Buyer app", "Android · Merchant app", "Web · Admin panel"],
     tech: ["Laravel 12", "Flutter", "Filament", "MySQL 8", "Redis", "Laravel Reverb", "Midtrans", "FCM", "WebRTC", "Docker"],
+    links: [{ label: "Visit D-Warunk", href: "https://warunk.d-tech.works" }],
+    seo: {
+      alternateName: ["DWarunk", "D Warunk"],
+      applicationCategory: "ShoppingApplication",
+      operatingSystem: "Android",
+      keywords: ["D-Warunk", "DWarunk", "aplikasi belanja warung", "warung terdekat Bandung", "hyperlocal delivery"],
+    },
     highlights: [
       { value: "3", label: "apps — buyer, merchant, admin" },
       { value: "Realtime", label: "order status, chat & voice calls" },

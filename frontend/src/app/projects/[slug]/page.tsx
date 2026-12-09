@@ -6,6 +6,7 @@ import { caseStudies, getProject } from "@/data/projects";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
 import DWarunkMockup from "@/components/DWarunkMockup";
+import { site, siteUrl } from "@/lib/site";
 
 const visuals: Record<string, React.ReactNode> = {
   "d-warunk": <DWarunkMockup />,
@@ -24,6 +25,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: `${p.name} — case study`,
     description: `${p.tagline} ${p.summary ?? ""}`.trim().slice(0, 300),
     alternates: { canonical: `/projects/${p.slug}` },
+    keywords: p.seo?.keywords,
     openGraph: { title: `${p.name} — ${p.tagline}`, url: `/projects/${p.slug}`, type: "article" },
   };
 }
@@ -32,8 +34,35 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   const p = getProject(params.slug);
   if (!p) notFound();
 
+  const pageUrl = `${siteUrl}/projects/${p.slug}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: p.name,
+      alternateName: p.seo?.alternateName,
+      description: p.summary ?? p.tagline,
+      applicationCategory: p.seo?.applicationCategory,
+      operatingSystem: p.seo?.operatingSystem,
+      url: p.links?.[0]?.href ?? pageUrl,
+      image: `${siteUrl}/opengraph-image`,
+      author: { "@type": "Person", name: site.owner, url: siteUrl },
+      publisher: { "@type": "Organization", name: site.name, url: siteUrl },
+      offers: { "@type": "Offer", price: 0, priceCurrency: "IDR" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: site.name, item: siteUrl },
+        { "@type": "ListItem", position: 2, name: p.name, item: pageUrl },
+      ],
+    },
+  ];
+
   return (
     <article className="pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="relative overflow-hidden pb-16 pt-32">
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="container-page grid items-center gap-12 lg:grid-cols-2">

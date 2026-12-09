@@ -55,6 +55,14 @@ export const viewport: Viewport = {
 const jsonLd = [
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    alternateName: ["D-Tech Works", "DTech"],
+    url: siteUrl,
+    inLanguage: "en",
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "Person",
     name: site.owner,
     url: siteUrl,
