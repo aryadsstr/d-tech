@@ -55,9 +55,9 @@ export const projectsId: Record<string, Partial<Translatable>> = {
     ],
   },
   "d-kantor": {
-    tagline: "Satu aplikasi untuk urusan kantor perusahaan Indonesia — dari absensi sampai penggajian.",
+    tagline: "Satu aplikasi untuk urusan kantor perusahaan Indonesia — dari absensi dan penggajian sampai proyek dan chat tim.",
     summary:
-      "D-Kantor adalah SaaS multi-perusahaan untuk administrasi kantor sehari-hari: absensi GPS/QR dengan shift, cuti dan lembur, persetujuan bertingkat, reimburse dengan foto struk, kasbon, serta penggajian lengkap sesuai aturan Indonesia — iuran BPJS, PPh 21 tarif TER 2024 dengan perhitungan akhir tahun, dan slip gaji PDF. Setiap perusahaan punya peran, cakupan data, dan log audit sendiri.",
+      "D-Kantor adalah SaaS multi-perusahaan untuk administrasi kantor sehari-hari: absensi GPS/QR dengan shift, cuti dan lembur, persetujuan bertingkat, reimburse dengan foto struk, kasbon, serta penggajian lengkap sesuai aturan Indonesia — iuran BPJS, PPh 21 tarif TER 2024 dengan perhitungan akhir tahun, dan slip gaji PDF. Di atasnya ada board proyek ala Jira, laporan kerja harian, penilaian kinerja KPI/OKR & 360°, serta chat tim ala Discord dengan telepon suara dalam aplikasi dan notifikasi push browser. Setiap perusahaan punya peran, cakupan data, dan log audit sendiri.",
     role: "Founder — produk, desain sistem, full-stack & DevOps",
     status: "Live · aplikasi web",
     platforms: ["Web · Ruang kerja karyawan & HR", "Android · sedang dikembangkan"],
@@ -65,7 +65,7 @@ export const projectsId: Record<string, Partial<Translatable>> = {
     highlights: [
       { value: "Multi-tenant", label: "perusahaan, peran & cakupan data" },
       { value: "PPh 21 TER", label: "penggajian dengan BPJS & pajak akhir tahun" },
-      { value: "Bertingkat", label: "alur persetujuan yang bisa diatur" },
+      { value: "Realtime", label: "chat tim, telepon suara & push" },
       { value: "ID / EN", label: "dua bahasa, 2FA, log audit" },
     ],
     features: [
@@ -86,6 +86,18 @@ export const projectsId: Record<string, Partial<Translatable>> = {
         desc: "Gaji prorata, tunjangan tetap dan per hari hadir, lembur sesuai Kepmenaker 102/2004, BPJS Kesehatan & Ketenagakerjaan dengan batas upah, PPh 21 tarif TER PP 58/2023 dengan perhitungan Desember, dan slip gaji PDF.",
       },
       {
+        title: "Proyek, board & laporan harian",
+        desc: "Kanban drag & drop dengan sprint, epic, backlog, dan burndown, laporan kerja harian per proyek, serta @mention orang, divisi, atau departemen di setiap tempat tim berkoordinasi.",
+      },
+      {
+        title: "Penilaian kinerja",
+        desc: "Periode penilaian dengan target KPI/OKR, umpan balik 360° yang tetap anonim untuk kelompok kecil, dan skor akhir gabungan target, penilaian, absensi, dan penyelesaian tugas.",
+      },
+      {
+        title: "Chat tim & telepon suara",
+        desc: "Kanal yang mengikuti struktur organisasi, kanal privat, dan DM dengan thread, reaksi, dan berkas; telepon suara WebRTC yang tidak putus saat pindah halaman, status online, indikator mengetik, dan notifikasi push browser.",
+      },
+      {
         title: "Dibuat untuk banyak perusahaan",
         desc: "Setiap perusahaan punya struktur organisasi, peran, dan hak akses dengan cakupan data (sendiri, divisi, departemen, perusahaan), login dua langkah, dan jejak audit setiap perubahan.",
       },
@@ -97,7 +109,8 @@ export const projectsId: Record<string, Partial<Translatable>> = {
     architecture: [
       { layer: "Klien", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Aplikasi Flutter (sedang dibuat)"] },
       { layer: "Backend", items: ["Laravel 12", "Multi-tenant + spatie/permission", "Mesin persetujuan & penjadwal"] },
-      { layer: "Domain", items: ["Penggajian: PPh 21 TER, BPJS, lembur", "Aturan absensi & cuti", "Slip gaji PDF (dompdf)"] },
+      { layer: "Domain", items: ["Penggajian: PPh 21 TER, BPJS, lembur", "Aturan absensi & cuti", "Skor kinerja", "Slip gaji PDF (dompdf)"] },
+      { layer: "Realtime", items: ["Laravel Reverb (WebSocket)", "WebRTC + TURN", "Web Push (VAPID)"] },
       { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Test Pest"] },
     ],
   },

@@ -107,24 +107,24 @@ export const projects: Project[] = [
     name: "D-Kantor",
     kind: "product",
     sector: "Enterprise",
-    tagline: "An all-in-one office suite for Indonesian companies — attendance to payroll.",
+    tagline: "An all-in-one office suite for Indonesian companies — attendance and payroll to projects and team chat.",
     summary:
-      "D-Kantor is a multi-company SaaS that runs the daily paperwork of an office: GPS/QR attendance with shifts, leave and overtime, multi-level approvals, expense claims with receipt photos, cash advances and a full Indonesian payroll — BPJS contributions, PPh 21 with the 2024 TER rates and year-end reconciliation, and PDF payslips. Every company gets its own roles, data scopes and audit log.",
+      "D-Kantor is a multi-company SaaS that runs the daily paperwork of an office: GPS/QR attendance with shifts, leave and overtime, multi-level approvals, expense claims with receipt photos, cash advances and a full Indonesian payroll — BPJS contributions, PPh 21 with the 2024 TER rates and year-end reconciliation, and PDF payslips. On top of that sit Jira-style project boards, daily work reports, KPI/OKR and 360° performance reviews, and Discord-style team chat with in-app voice calls and browser push notifications. Every company gets its own roles, data scopes and audit log.",
     role: "Founder — product, system design, full-stack & DevOps",
     status: "Live · web app",
     platforms: ["Web · Employee & HR workspace", "Android · in development"],
-    tech: ["Laravel 12", "Inertia.js", "React 19", "TypeScript", "Tailwind CSS 4", "MySQL 8", "Pest", "Docker"],
+    tech: ["Laravel 12", "Inertia.js", "React 19", "TypeScript", "Tailwind CSS 4", "Laravel Reverb", "WebRTC", "Web Push", "MySQL 8", "Pest", "Docker"],
     links: [{ label: "Visit D-Kantor", href: "https://kantor.d-tech.works" }],
     seo: {
       alternateName: ["DKantor", "D Kantor"],
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      keywords: ["D-Kantor", "aplikasi HRIS", "aplikasi absensi", "aplikasi penggajian", "PPh 21 TER", "BPJS", "HR software Indonesia"],
+      keywords: ["D-Kantor", "aplikasi HRIS", "aplikasi absensi", "aplikasi penggajian", "PPh 21 TER", "BPJS", "aplikasi manajemen proyek", "penilaian kinerja KPI OKR", "chat kantor", "HR software Indonesia"],
     },
     highlights: [
       { value: "Multi-tenant", label: "companies, roles & data scopes" },
       { value: "PPh 21 TER", label: "payroll with BPJS & year-end tax" },
-      { value: "N-level", label: "configurable approval flows" },
+      { value: "Realtime", label: "team chat, voice calls & push" },
       { value: "ID / EN", label: "bilingual, 2FA, audit log" },
     ],
     features: [
@@ -145,6 +145,18 @@ export const projects: Project[] = [
         desc: "Pro-rated salaries, fixed and per-day allowances, overtime per Kepmenaker 102/2004, BPJS Health & Employment with wage caps, PPh 21 using the PP 58/2023 TER rates with December reconciliation, and PDF payslips.",
       },
       {
+        title: "Projects, boards & daily reports",
+        desc: "Drag-and-drop kanban with sprints, epics, backlog and burndown, daily work reports tied to projects, and @mentions of people, divisions or departments wherever the team coordinates.",
+      },
+      {
+        title: "Performance reviews",
+        desc: "Review cycles with KPI/OKR goals, 360° feedback that stays anonymous for small groups, and final scores that blend goals, reviews, attendance and task delivery into a grade.",
+      },
+      {
+        title: "Team chat & voice calls",
+        desc: "Channels that follow the org chart, private channels and DMs with threads, reactions and files; peer-to-peer WebRTC voice calls that survive page changes, presence, typing indicators and browser push notifications.",
+      },
+      {
         title: "Built for many companies",
         desc: "Each tenant has its own org chart, roles and permissions with data scopes (own, division, department, company), two-factor login and an audit trail of every change.",
       },
@@ -156,7 +168,8 @@ export const projects: Project[] = [
     architecture: [
       { layer: "Client", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Flutter app (in progress)"] },
       { layer: "Backend", items: ["Laravel 12", "Multi-tenant scopes + spatie/permission", "Approval engine & scheduler"] },
-      { layer: "Domain", items: ["Payroll: PPh 21 TER, BPJS, overtime", "Attendance & leave rules", "PDF payslips (dompdf)"] },
+      { layer: "Domain", items: ["Payroll: PPh 21 TER, BPJS, overtime", "Attendance & leave rules", "Performance scoring", "PDF payslips (dompdf)"] },
+      { layer: "Realtime", items: ["Laravel Reverb (WebSocket)", "WebRTC + TURN", "Web Push (VAPID)"] },
       { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Pest test suite"] },
     ],
   },

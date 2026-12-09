@@ -1,4 +1,4 @@
-import { BadgeCheck, Banknote, CalendarCheck, Fingerprint, LayoutGrid, Plane, Receipt, Users } from "lucide-react";
+import { BadgeCheck, Banknote, CalendarCheck, Fingerprint, KanbanSquare, LayoutGrid, MessagesSquare, Plane, Receipt } from "lucide-react";
 
 /** Ilustrasi layar web D-Kantor (bukan screenshot) — warna mengikuti tema app (volt lime + violet, gelap). */
 
@@ -9,7 +9,8 @@ const nav = [
   { icon: BadgeCheck, label: "Persetujuan", badge: 3 },
   { icon: Receipt, label: "Reimburse" },
   { icon: Banknote, label: "Penggajian" },
-  { icon: Users, label: "Karyawan" },
+  { icon: KanbanSquare, label: "Tugas" },
+  { icon: MessagesSquare, label: "Chat", badge: 2 },
 ];
 
 const bars = [62, 74, 70, 81, 77, 88, 92];
