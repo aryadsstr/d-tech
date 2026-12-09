@@ -1,48 +1,25 @@
-version: "3.9"
-
+# Situs d-tech.works (Next.js) di belakang Traefik.
+# Jalankan: cp frontend/.env.example .env && isi nilainya, lalu `docker compose up -d --build`.
 services:
-  # traefik:
-  #   image: traefik:v3.1
-  #   container_name: traefik
-  #   restart: unless-stopped
-  #   command:
-  #     - "--providers.docker=true"
-  #     - "--providers.docker.exposedbydefault=false"
-  #     - "--entrypoints.web.address=:80"
-  #     - "--entrypoints.websecure.address=:443"
-  #     - "--certificatesresolvers.letsencrypt.acme.email=aryadisastra63@gmail.com"
-  #     - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
-  #     - "--certificatesresolvers.letsencrypt.acme.httpchallenge=true"
-  #     - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
-  #     - "--log.level=INFO"
-  #   ports:
-  #     - "80:80"
-  #     - "443:443"
-  #   volumes:
-  #     - /var/run/docker.sock:/var/run/docker.sock:ro
-  #     - ./traefik/traefik.yml:/traefik.yml:ro
-  #     - ./traefik/dynamic_conf:/dynamic_conf:ro
-  #     - ./traefik-data/acme.json:/letsencrypt/acme.json
-  #   networks:
-  #     - web
-
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN:-d-tech.works}
     container_name: dtech_fe
+    env_file: .env
     expose:
       - "3000"
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.dtech.rule=Host(`d-tech.dev`) || Host(`www.d-tech.dev`)"
+      - "traefik.http.routers.dtech.rule=Host(`${SITE_DOMAIN:-d-tech.works}`) || Host(`www.${SITE_DOMAIN:-d-tech.works}`)"
       - "traefik.http.routers.dtech.entrypoints=websecure"
       - "traefik.http.routers.dtech.tls.certresolver=letsencrypt"
       - "traefik.http.services.dtech.loadbalancer.server.port=3000"
-      - "traefik.http.middlewares.redirect-www.redirectregex.regex=^https://www\\.(.*)"
-      - "traefik.http.middlewares.redirect-www.redirectregex.replacement=https://$1"
-      - "traefik.http.middlewares.redirect-www.redirectregex.permanent=true"
-      - "traefik.http.routers.dtech.middlewares=redirect-www"
+      - "traefik.http.middlewares.dtech-redirect-www.redirectregex.regex=^https://www\\.(.*)"
+      - "traefik.http.middlewares.dtech-redirect-www.redirectregex.replacement=https://$${1}"
+      - "traefik.http.middlewares.dtech-redirect-www.redirectregex.permanent=true"
+      - "traefik.http.routers.dtech.middlewares=dtech-redirect-www"
     networks:
       - web
     restart: unless-stopped
