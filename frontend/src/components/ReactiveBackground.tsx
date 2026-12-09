@@ -1,42 +1,23 @@
 "use client";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { useEffect } from "react";
 
+/** Cahaya aurora lembut yang bergeser mengikuti kursor. */
 export default function ReactiveBackground() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  // Smooth interpolation
-  const springX = useSpring(mouseX, { stiffness: 50, damping: 15 });
-  const springY = useSpring(mouseY, { stiffness: 50, damping: 15 });
-
-  // Transform to hue & brightness
-  const hue = useTransform(springX, [0, window.innerWidth], [180, 250]);
-  const brightness = useTransform(springY, [0, window.innerHeight], [0.5, 1]);
+  const mx = useMotionValue(50);
+  const my = useMotionValue(35);
+  const x = useSpring(mx, { stiffness: 40, damping: 20 });
+  const y = useSpring(my, { stiffness: 40, damping: 20 });
+  const background = useMotionTemplate`radial-gradient(600px circle at ${x}% ${y}%, rgba(0,224,255,0.18), transparent 60%), radial-gradient(800px circle at ${y}% ${x}%, rgba(37,99,235,0.18), transparent 60%)`;
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+    const onMove = (e: MouseEvent) => {
+      mx.set((e.clientX / window.innerWidth) * 100);
+      my.set((e.clientY / window.innerHeight) * 100);
     };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [mx, my]);
 
-  return (
-    <motion.div
-      className="absolute inset-0 -z-20"
-      style={{
-        background: `radial-gradient(
-          circle at ${springX}px ${springY}px,
-          hsl(${hue}, 100%, 60%) 0%,
-          hsl(${hue}, 100%, 30%) 40%,
-          #0A0F1F 100%
-        )`,
-        filter: "blur(40px)",
-        opacity: brightness,
-        transition: "background 0.2s ease-out",
-      }}
-    />
-  );
+  return <motion.div aria-hidden className="absolute inset-0" style={{ background }} />;
 }

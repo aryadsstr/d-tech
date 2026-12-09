@@ -1,0 +1,83 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { products } from "@/data/projects";
+import SectionHeading from "./SectionHeading";
+import Reveal from "./Reveal";
+import DWarunkMockup from "./DWarunkMockup";
+
+/** Visual per produk; produk tanpa visual memakai kartu teks saja. */
+const visuals: Record<string, React.ReactNode> = {
+  "d-warunk": <DWarunkMockup />,
+};
+
+export default function ProductsSection() {
+  return (
+    <section id="products" className="container-page py-24 md:py-32">
+      <SectionHeading
+        eyebrow="Products"
+        title={
+          <>
+            Things I&apos;ve <span className="text-gradient">built and run</span> myself
+          </>
+        }
+        desc="Products I own end-to-end — from the idea and system design to the apps, the infrastructure and the people using them."
+      />
+
+      <div className="space-y-10">
+        {products.map((p, i) => (
+          <Reveal key={p.slug}>
+            <article className="card grid items-center gap-10 overflow-hidden p-8 md:p-12 lg:grid-cols-2">
+              <div className={i % 2 ? "lg:order-2" : ""}>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="text-3xl">{p.name}</h3>
+                  {p.status && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                      {p.status}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-3 text-xl text-light/85">{p.tagline}</p>
+                {p.summary && <p className="mt-4 leading-relaxed text-light/60">{p.summary}</p>}
+
+                {p.platforms && (
+                  <ul className="mt-6 flex flex-wrap gap-2 text-sm text-light/70">
+                    {p.platforms.map((pl) => (
+                      <li key={pl} className="rounded-full bg-white/5 px-3 py-1">
+                        {pl}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {p.tech.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+
+                {p.features?.length ? (
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    className="group mt-8 inline-flex items-center gap-2 font-semibold text-primary"
+                  >
+                    Read the case study
+                    <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </Link>
+                ) : null}
+              </div>
+
+              <div className={i % 2 ? "lg:order-1" : ""}>{visuals[p.slug]}</div>
+            </article>
+          </Reveal>
+        ))}
+
+        <Reveal>
+          <p className="text-center text-sm text-light/45">More products are in the works — this list grows.</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

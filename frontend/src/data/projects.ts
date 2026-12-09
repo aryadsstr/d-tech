@@ -1,0 +1,216 @@
+/**
+ * Semua isi portofolio ada di file ini.
+ *
+ * - kind "product" = aplikasi buatan sendiri (tampil di bagian "Products" + punya halaman studi kasus /projects/<slug>).
+ * - kind "client"  = proyek untuk klien/instansi (tampil di grid "Selected Work").
+ *
+ * Menambah aplikasi baru cukup menambah satu objek di `projects`.
+ */
+
+export type Sector = "Government" | "Enterprise" | "Manufacturing" | "International" | "Social" | "Commerce";
+
+export type Feature = { title: string; desc: string };
+
+export type Project = {
+  slug: string;
+  name: string;
+  kind: "product" | "client";
+  sector: Sector;
+  /** Satu kalimat pendek untuk kartu. */
+  tagline: string;
+  /** Paragraf ringkasan untuk halaman detail / kartu besar. */
+  summary?: string;
+  tech: string[];
+  role?: string;
+  status?: string;
+  platforms?: string[];
+  /** Angka/fakta singkat yang ditonjolkan di halaman detail. */
+  highlights?: { value: string; label: string }[];
+  features?: Feature[];
+  /** Komponen sistem (ditampilkan sebagai diagram arsitektur sederhana). */
+  architecture?: { layer: string; items: string[] }[];
+  links?: { label: string; href: string }[];
+};
+
+export const projects: Project[] = [
+  // ───────────────────────────── Products ─────────────────────────────
+  {
+    slug: "d-warunk",
+    name: "D-Warunk",
+    kind: "product",
+    sector: "Commerce",
+    tagline: "Hyperlocal grocery delivery from the warung next door.",
+    summary:
+      "D-Warunk lets people around Bandung order daily needs from neighbourhood warungs. Buyers only see warungs whose delivery radius reaches them, and every warung sets its own delivery fee and delivers the order itself — no third-party couriers, so small shops keep their margin and their customers.",
+    role: "Founder — product, system design, backend, mobile & DevOps",
+    status: "Pilot · Bandung area",
+    platforms: ["Android · Buyer app", "Android · Merchant app", "Web · Admin panel"],
+    tech: ["Laravel 12", "Flutter", "Filament", "MySQL 8", "Redis", "Laravel Reverb", "Midtrans", "FCM", "WebRTC", "Docker"],
+    highlights: [
+      { value: "3", label: "apps — buyer, merchant, admin" },
+      { value: "Realtime", label: "order status, chat & voice calls" },
+      { value: "COD + QRIS", label: "payments via Midtrans" },
+      { value: "Geo", label: "radius-based warung discovery" },
+    ],
+    features: [
+      {
+        title: "Reach-based discovery",
+        desc: "Only warungs whose delivery radius covers the buyer are listed, sorted by distance and opening status. Distance is computed in MySQL with ST_Distance_Sphere and re-validated on checkout.",
+      },
+      {
+        title: "Checkout that fits small shops",
+        desc: "One order per warung, optional minimum order, per-warung delivery fee (base + per km) and a flat platform service fee. Pay with cash on delivery or QRIS / e-wallet through Midtrans Snap.",
+      },
+      {
+        title: "Live order tracking",
+        desc: "Every status change — accepted, processing, delivering, completed — is pushed over WebSockets (Laravel Reverb) and Firebase Cloud Messaging, with polling as a fallback.",
+      },
+      {
+        title: "In-app chat & voice calls",
+        desc: "Buyers and warung owners talk inside the order: chat with read receipts and WebRTC voice calls, so nobody has to share a phone number.",
+      },
+      {
+        title: "Merchant app",
+        desc: "Warung owners manage products, variants and stock, delivery radius, fees and opening hours, accept or reject orders, and see daily and monthly sales.",
+      },
+      {
+        title: "Admin & operations",
+        desc: "A Filament panel to verify or suspend warungs, manage categories, promo banners and service areas, and follow GMV and service-fee revenue.",
+      },
+    ],
+    architecture: [
+      { layer: "Clients", items: ["Buyer app (Flutter)", "Merchant app (Flutter)", "Admin panel (Filament)"] },
+      { layer: "Backend", items: ["Laravel 12 REST API", "Sanctum auth + WhatsApp OTP", "Queues & scheduler"] },
+      { layer: "Realtime", items: ["Laravel Reverb", "Firebase Cloud Messaging", "WebRTC + TURN"] },
+      { layer: "Data & infra", items: ["MySQL 8 (geo)", "Redis", "Docker Compose + Caddy"] },
+    ],
+  },
+
+  // ───────────────────────────── Client work ─────────────────────────────
+  {
+    slug: "who-partners-platform",
+    name: "WHO Partners Platform",
+    kind: "client",
+    sector: "International",
+    tagline: "Collaboration platform for pandemic data management.",
+    tech: [".NET", "Angular", "Azure"],
+  },
+  {
+    slug: "smart-city-kendari",
+    name: "Smart City Kendari",
+    kind: "client",
+    sector: "Government",
+    tagline: "IoT and dashboard system integrating municipal services.",
+    tech: ["CodeIgniter", "MySQL", "Nginx"],
+  },
+  {
+    slug: "smart-city-batu",
+    name: "Smart City Batu",
+    kind: "client",
+    sector: "Government",
+    tagline: "IoT and dashboard system integrating municipal services.",
+    tech: ["CodeIgniter", "MySQL", "Nginx"],
+  },
+  {
+    slug: "e-office-kemenhan",
+    name: "E-Office Kemenhan",
+    kind: "client",
+    sector: "Government",
+    tagline: "Digital workflow management for the Ministry of Defense.",
+    tech: ["Laravel", "REST API", "Bootstrap"],
+  },
+  {
+    slug: "sisperdi",
+    name: "Sisperdi — Kab. Bandung Barat",
+    kind: "client",
+    sector: "Government",
+    tagline: "Digital correspondence system for the West Bandung Regency government.",
+    tech: ["Laravel", "REST API", "Bootstrap"],
+  },
+  {
+    slug: "sidatal",
+    name: "Sidatal — Kab. Bandung Barat",
+    kind: "client",
+    sector: "Government",
+    tagline: "Digital human-resource data system for the West Bandung Regency government.",
+    tech: ["Laravel", "REST API", "Bootstrap"],
+  },
+  {
+    slug: "sivespa",
+    name: "Sivespa — Kab. Bandung Barat",
+    kind: "client",
+    sector: "Government",
+    tagline: "Budget allocation verification workflow for the West Bandung Regency government.",
+    tech: ["Laravel", "REST API", "Bootstrap"],
+  },
+  {
+    slug: "e-absensi",
+    name: "E-Absensi",
+    kind: "client",
+    sector: "Government",
+    tagline: "Digital attendance management.",
+    tech: ["CodeIgniter", "REST API", "Bootstrap"],
+  },
+  {
+    slug: "e-retribusi",
+    name: "E-Retribusi",
+    kind: "client",
+    sector: "Government",
+    tagline: "Digital management of regional levies (retribusi).",
+    tech: ["Laravel", "REST API", "Bootstrap"],
+  },
+  {
+    slug: "zisnu",
+    name: "Zisnu",
+    kind: "client",
+    sector: "Social",
+    tagline: "Platform for managing zakat, infaq, sadaqah and waqf.",
+    tech: ["Laravel", "REST API", "Bootstrap"],
+  },
+  {
+    slug: "wms-uchimura",
+    name: "WMS Uchimura",
+    kind: "client",
+    sector: "Manufacturing",
+    tagline: "Web & mobile warehouse inventory system for PT. Uchimura's factory.",
+    platforms: ["Web", "Android"],
+    tech: ["CodeIgniter", "REST API", "Java", "SQLite"],
+  },
+  {
+    slug: "wms-sanipak",
+    name: "WMS Sanipak",
+    kind: "client",
+    sector: "Manufacturing",
+    tagline: "Web & mobile warehouse inventory system for PT. Sanipak Indonesia.",
+    platforms: ["Web", "Android"],
+    tech: ["CodeIgniter", "REST API", "Java", "SQLite"],
+  },
+  {
+    slug: "new-engine-system",
+    name: "New Engine System",
+    kind: "client",
+    sector: "Manufacturing",
+    tagline: "Part and engine management at PT. Toyota Motor Manufacturing Indonesia.",
+    tech: [".NET", "REST API"],
+  },
+  {
+    slug: "jobtomori",
+    name: "Jobtomori",
+    kind: "client",
+    sector: "Enterprise",
+    tagline: "Human-resource management platform for PT. Pertamina.",
+    tech: [".NET", "REST API"],
+  },
+];
+
+export const products = projects.filter((p) => p.kind === "product");
+export const clientWork = projects.filter((p) => p.kind === "client");
+
+/** Hanya produk yang punya isi studi kasus mendapat halaman /projects/<slug>. */
+export const caseStudies = projects.filter((p) => p.kind === "product" && p.features?.length);
+
+export function getProject(slug: string) {
+  return caseStudies.find((p) => p.slug === slug);
+}
+
+export const sectors = Array.from(new Set(clientWork.map((p) => p.sector)));

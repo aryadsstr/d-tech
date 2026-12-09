@@ -1,152 +1,105 @@
 import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Providers from "@/app/providers";
-import NeonCursor from "@/components/NeonCurson";
+import CursorGlow from "@/components/CursorGlow";
+import { site, siteUrl } from "@/lib/site";
 
-export const metadata = {
-  title: "Arya Disastra | D-Tech — Future In Our Hands",
-  description:
-    "Official website of Arya Disastra — founder of D-Tech, a digital innovation studio specializing in scalable fullstack, DevOps, and system analysis solutions.",
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
   keywords: [
     "Arya Disastra",
     "D-Tech",
-    "DTech",
     "Fullstack Developer Indonesia",
     "System Analyst Indonesia",
     "DevOps Engineer",
     "Software Engineer Bandung",
-    "Web Developer Indonesia",
-    "Go Developer",
     "Laravel Developer",
+    "Flutter Developer",
+    "Go Developer",
     "Next.js Developer",
-    "Docker Engineer",
+    "D-Warunk",
   ],
-  authors: [
-    { name: "Arya Disastra", url: "https://d-tech.dev" },
-  ],
-  creator: "Arya Disastra",
-  publisher: "D-Tech",
+  authors: [{ name: site.owner, url: siteUrl }],
+  creator: site.owner,
+  publisher: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Arya Disastra | D-Tech — Future In Our Hands",
-    description:
-      "D-Tech is a digital solution company founded by Arya Disastra, focusing on scalable systems, cloud architectures, and modern applications.",
-    url: "https://d-tech.dev",
-    siteName: "D-Tech",
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "https://d-tech.dev/icon.png",
-        width: 1200,
-        height: 630,
-        alt: "D-Tech | Arya Disastra",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arya Disastra | D-Tech",
-    description:
-      "Explore Arya Disastra’s projects and digital innovations at D-Tech.",
+    title: site.title,
+    description: site.description,
     creator: "@aryadsstr",
-    images: ["https://d-tech.dev/icon.png"],
   },
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
-  },
-  metadataBase: new URL("https://d-tech.dev"),
-  alternates: {
-    canonical: "https://d-tech.dev",
-  },
+  icons: { icon: "/icon.png", shortcut: "/icon.png", apple: "/icon.png" },
 };
+
+export const viewport: Viewport = {
+  themeColor: "#0A0F1F",
+  colorScheme: "dark",
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.owner,
+    url: siteUrl,
+    jobTitle: site.roles.join(", "),
+    worksFor: { "@type": "Organization", name: site.name, url: siteUrl },
+    sameAs: site.socials.map((s) => s.href),
+    image: `${siteUrl}/icon.png`,
+    nationality: "Indonesia",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    url: siteUrl,
+    logo: `${siteUrl}/icon.png`,
+    slogan: site.tagline,
+    sameAs: site.socials.map((s) => s.href),
+    founder: { "@type": "Person", name: site.owner, url: siteUrl },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bandung",
+      addressRegion: "West Java",
+      addressCountry: "ID",
+    },
+  },
+];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Arya Disastra",
-            url: "https://d-tech.dev",
-            jobTitle: "System Analyst, Fullstack Developer, DevOps Engineer",
-            worksFor: {
-              "@type": "Organization",
-              name: "D-Tech",
-              url: "https://d-tech.dev",
-            },
-            sameAs: [
-              "https://github.com/aryadsstr",
-              "https://www.linkedin.com/in/aryadsstr",
-              "https://instagram.com/ardsstr_",
-            ],
-            image: "https://d-tech.dev/icon.png",
-            description:
-              "Founder of D-Tech. Expert in system architecture, fullstack web development, and DevOps automation.",
-            nationality: "Indonesia",
-          }),
-        }}
-      />
-      
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "D-Tech",
-            url: "https://d-tech.dev",
-            logo: "https://d-tech.dev/icon.png",
-            sameAs: [
-              "https://github.com/aryadsstr",
-              "https://www.linkedin.com/in/aryadsstr",
-            ],
-            description:
-              "D-Tech provides scalable software development, cloud infrastructure, and system design services.",
-            founder: {
-              "@type": "Person",
-              name: "Arya Disastra",
-              url: "https://d-tech.dev",
-            },
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Bandung",
-              addressRegion: "West Java",
-              addressCountry: "ID",
-            },
-          }),
-        }}
-      />
-      
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "D-Tech",
-            url: "https://d-tech.dev",
-            potentialAction: {
-              "@type": "SearchAction",
-              target: "https://d-tech.dev/search?q={search_term_string}",
-              "query-input": "required name=search_term_string",
-            },
-          }),
-        }}
-      />
-
-      <body className="bg-dark text-light transition-colors duration-300">
-        <NeonCursor />
-        <Providers>
-          <Navbar />
-          <main className="pt-24">{children}</main>
-          <Footer />
-        </Providers>
+    <html lang="en" className={`${inter.variable} ${display.variable}`}>
+      <body className="bg-dark text-light font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-dark"
+        >
+          Skip to content
+        </a>
+        <CursorGlow />
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );
