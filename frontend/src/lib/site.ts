@@ -1,3 +1,6 @@
+import { localePath, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
+
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://d-tech.works").replace(/\/$/, "");
 
 export const site = {
@@ -16,10 +19,13 @@ export const site = {
   ],
 };
 
-export const navItems = [
-  { name: "Products", href: "/#products" },
-  { name: "Services", href: "/#services" },
-  { name: "Work", href: "/#work" },
-  { name: "About", href: "/#about" },
-  { name: "Contact", href: "/#contact" },
-];
+export function navItems(lang: Locale) {
+  const t = getDict(lang).nav;
+  return [
+    { name: t.products, href: localePath(lang, "/#products") },
+    { name: t.services, href: localePath(lang, "/#services") },
+    { name: t.work, href: localePath(lang, "/#work") },
+    { name: t.about, href: localePath(lang, "/#about") },
+    { name: t.contact, href: localePath(lang, "/#contact") },
+  ];
+}

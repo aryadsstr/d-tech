@@ -1,3 +1,5 @@
+import { projectsId } from "./projects.id";
+
 /**
  * Semua isi portofolio ada di file ini.
  *
@@ -51,7 +53,7 @@ export const projects: Project[] = [
       "D-Warunk lets people around Bandung order daily needs from neighbourhood warungs. Buyers only see warungs whose delivery radius reaches them, and every warung sets its own delivery fee and delivers the order itself — no third-party couriers, so small shops keep their margin and their customers.",
     role: "Founder — product, system design, backend, mobile & DevOps",
     status: "Pilot · Bandung area",
-    platforms: ["Android · Buyer app", "Android · Merchant app", "Web · Admin panel"],
+    platforms: ["Android · Buyer app", "Android · Merchant app", "Web · Admin panel & partner portal"],
     tech: ["Laravel 12", "Flutter", "Filament", "MySQL 8", "Redis", "Laravel Reverb", "Midtrans", "FCM", "WebRTC", "Docker"],
     links: [{ label: "Visit D-Warunk", href: "https://warunk.d-tech.works" }],
     seo: {
@@ -94,7 +96,7 @@ export const projects: Project[] = [
     ],
     architecture: [
       { layer: "Clients", items: ["Buyer app (Flutter)", "Merchant app (Flutter)", "Admin panel (Filament)"] },
-      { layer: "Backend", items: ["Laravel 12 REST API", "Sanctum auth + WhatsApp OTP", "Queues & scheduler"] },
+      { layer: "Backend", items: ["Laravel 12 REST API", "Sanctum auth + email OTP", "Queues & scheduler"] },
       { layer: "Realtime", items: ["Laravel Reverb", "Firebase Cloud Messaging", "WebRTC + TURN"] },
       { layer: "Data & infra", items: ["MySQL 8 (geo)", "Redis", "Docker Compose + Caddy"] },
     ],
@@ -228,3 +230,9 @@ export function getProject(slug: string) {
 }
 
 export const sectors = Array.from(new Set(clientWork.map((p) => p.sector)));
+
+/** Versi proyek sesuai bahasa: teks Indonesia dari `projects.id.ts` menimpa teks Inggris bila ada. */
+export function localizeProject(p: Project, locale: "en" | "id"): Project {
+  if (locale === "en") return p;
+  return { ...p, ...(projectsId[p.slug] ?? {}) };
+}

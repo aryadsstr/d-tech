@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { navItems, site } from "@/lib/site";
+import type { Locale } from "@/i18n/config";
 
-export default function Footer() {
+export default function Footer({ lang }: { lang: Locale }) {
   return (
     <footer className="border-t border-white/10 py-10 text-sm text-light/55">
       <div className="container-page flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -9,7 +10,7 @@ export default function Footer() {
           © {new Date().getFullYear()} {site.name} · {site.owner}. {site.tagline}.
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
-          {navItems.map((n) => (
+          {navItems(lang).map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="hover:text-primary">
                 {n.name}

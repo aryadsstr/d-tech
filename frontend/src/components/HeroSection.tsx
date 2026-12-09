@@ -6,10 +6,14 @@ import Button from "./Button";
 import Starfield from "./Starfield";
 import ReactiveBackground from "./ReactiveBackground";
 import { site } from "@/lib/site";
+import { localePath, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function HeroSection() {
+export default function HeroSection({ lang }: { lang: Locale }) {
+  const t = getDict(lang).hero;
+  const [introB1, introB2] = t.introB.split("{roles}");
   return (
     <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-24 text-center">
       <div className="absolute inset-0 -z-10">
@@ -25,7 +29,7 @@ export default function HeroSection() {
         transition={{ duration: 1, ease }}
         className="animate-float-glow"
       >
-        <Image src="/icon.png" alt="D-Tech logo" width={132} height={132} priority />
+        <Image src="/icon.png" alt={t.logoAlt} width={132} height={132} priority />
       </motion.div>
 
       <motion.p
@@ -43,7 +47,7 @@ export default function HeroSection() {
         transition={{ delay: 0.45, duration: 0.8, ease }}
         className="mt-5 max-w-4xl text-4xl leading-tight sm:text-5xl md:text-6xl"
       >
-        Building the future <span className="text-gradient">with code.</span>
+        {t.titleA} <span className="text-gradient">{t.titleB}</span>
       </motion.h1>
 
       <motion.p
@@ -52,9 +56,9 @@ export default function HeroSection() {
         transition={{ delay: 0.6, duration: 0.8, ease }}
         className="mt-6 max-w-2xl text-lg leading-relaxed text-light/70"
       >
-        I&apos;m <span className="text-light">{site.owner}</span> — {site.roles.join(" · ").toLowerCase()} from
-        Bandung. I design, build and ship products end-to-end: from system architecture to mobile apps to the
-        servers they run on.
+        {t.introA} <span className="text-light">{site.owner}</span> {introB1}
+        {site.roles.join(" · ").toLowerCase()}
+        {introB2}
       </motion.p>
 
       <motion.div
@@ -63,15 +67,15 @@ export default function HeroSection() {
         transition={{ delay: 0.75, duration: 0.8, ease }}
         className="mt-10 flex flex-wrap justify-center gap-4"
       >
-        <Button href="/#products" variant="solid">
-          See my products <ArrowRight size={18} />
+        <Button href={localePath(lang, "/#products")} variant="solid">
+          {t.ctaProducts} <ArrowRight size={18} />
         </Button>
-        <Button href="/#contact">Start a project</Button>
+        <Button href={localePath(lang, "/#contact")}>{t.ctaProject}</Button>
       </motion.div>
 
       <a
         href="#products"
-        aria-label="Scroll to products"
+        aria-label={t.scroll}
         className="absolute bottom-8 text-light/40 transition-colors hover:text-primary"
       >
         <ChevronDown className="animate-bounce" />

@@ -1,12 +1,15 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
+import { isLocale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
 
 export const runtime = "edge";
 export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OgImage() {
+export default function OgImage({ params }: { params: { lang: string } }) {
+  const t = getDict(isLocale(params.lang) ? params.lang : "en");
   return new ImageResponse(
     (
       <div
@@ -23,7 +26,7 @@ export default function OgImage() {
         }}
       >
         <div style={{ fontSize: 28, letterSpacing: 12, color: "#00E0FF" }}>D-TECH</div>
-        <div style={{ fontSize: 76, fontWeight: 700, marginTop: 24, lineHeight: 1.1 }}>Building the future with code.</div>
+        <div style={{ fontSize: 76, fontWeight: 700, marginTop: 24, lineHeight: 1.1 }}>{t.og.title}</div>
         <div style={{ display: "flex", fontSize: 32, marginTop: 32, color: "#94a3b8" }}>
           {`${site.owner} · ${site.roles.join(" · ")}`}
         </div>

@@ -1,42 +1,21 @@
 import { Boxes, Cloud, Code2, Smartphone } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
+import type { Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
 
-const services = [
-  {
-    icon: Boxes,
-    title: "System Analysis & Architecture",
-    desc: "Turning business processes into clear requirements, data models and system designs that stay maintainable as they grow.",
-    items: ["Requirements & process mapping", "Database & API design", "Integration planning"],
-  },
-  {
-    icon: Code2,
-    title: "Fullstack Web Development",
-    desc: "Production web apps, admin panels and REST APIs — for government workflows, enterprise tools and startups.",
-    items: ["Laravel · Go · .NET", "Vue.js · Next.js · Angular", "Admin dashboards & reporting"],
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Apps",
-    desc: "Cross-platform apps with Flutter, connected to your backend with realtime updates, maps, payments and push notifications.",
-    items: ["Flutter (Android & iOS)", "Maps, payments, push", "Offline-friendly flows"],
-  },
-  {
-    icon: Cloud,
-    title: "DevOps & Cloud",
-    desc: "Containerised deployments, CI/CD and hardened servers so releases are boring and uptime isn't.",
-    items: ["Docker & Compose", "CI/CD pipelines", "Nginx · Traefik · Caddy"],
-  },
-];
+const icons = [Boxes, Code2, Smartphone, Cloud];
 
-export default function ServicesSection() {
+export default function ServicesSection({ lang }: { lang: Locale }) {
+  const t = getDict(lang).services;
+  const services = t.list.map((s, i) => ({ ...s, icon: icons[i] }));
   return (
     <section id="services" className="relative py-24 md:py-32">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Services"
-          title="What I can build for you"
-          desc="One person who speaks both business and infrastructure — from the first workshop to the production server."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          desc={t.desc}
         />
         <div className="grid gap-6 md:grid-cols-2">
           {services.map((s, i) => (

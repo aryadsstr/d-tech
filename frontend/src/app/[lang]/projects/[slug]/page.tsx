@@ -2,15 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { caseStudies, getProject } from "@/data/projects";
+import { caseStudies, getProject, localizeProject } from "@/data/projects";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
 import DWarunkMockup from "@/components/DWarunkMockup";
 import { site, siteUrl } from "@/lib/site";
+import { languageAlternates, localePath, ogLocale, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
 
 const visuals: Record<string, React.ReactNode> = {
   "d-warunk": <DWarunkMockup />,
 };
+
+type Props = { params: { lang: Locale; slug: string } };
+
+function load(params: Props["params"]) {
+  const base = getProject(params.slug);
+  return base ? localizeProject(base, params.lang) : undefined;
+}
 
 export function generateStaticParams() {
   return caseStudies.map((p) => ({ slug: p.slug }));
@@ -18,23 +27,33 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getProject(params.slug);
+export function generateMetadata({ params }: Props): Metadata {
+  const p = load(params);
   if (!p) return {};
+  const path = `/projects/${p.slug}`;
   return {
-    title: `${p.name} — case study`,
+    title: `${p.name} — ${getDict(params.lang).project.caseStudy}`,
     description: `${p.tagline} ${p.summary ?? ""}`.trim().slice(0, 300),
-    alternates: { canonical: `/projects/${p.slug}` },
+    alternates: { canonical: localePath(params.lang, path), languages: languageAlternates(path) },
     keywords: p.seo?.keywords,
-    openGraph: { title: `${p.name} — ${p.tagline}`, url: `/projects/${p.slug}`, type: "article" },
+    openGraph: {
+      title: `${p.name} — ${p.tagline}`,
+      url: localePath(params.lang, path),
+      locale: ogLocale[params.lang],
+      type: "article",
+    },
   };
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const p = getProject(params.slug);
+export default function ProjectPage({ params }: Props) {
+  const p = load(params);
   if (!p) notFound();
+  const dict = getDict(params.lang);
+  const t = dict.project;
+  const to = (path: string) => localePath(params.lang, path);
 
-  const pageUrl = `${siteUrl}/projects/${p.slug}`;
+  const homeUrl = `${siteUrl}${to("/") === "/" ? "" : to("/")}`;
+  const pageUrl = `${siteUrl}${to(`/projects/${p.slug}`)}`;
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -42,6 +61,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       name: p.name,
       alternateName: p.seo?.alternateName,
       description: p.summary ?? p.tagline,
+      inLanguage: params.lang,
       applicationCategory: p.seo?.applicationCategory,
       operatingSystem: p.seo?.operatingSystem,
       url: p.links?.[0]?.href ?? pageUrl,
@@ -54,7 +74,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: site.name, item: siteUrl },
+        { "@type": "ListItem", position: 1, name: site.name, item: homeUrl },
         { "@type": "ListItem", position: 2, name: p.name, item: pageUrl },
       ],
     },
@@ -67,29 +87,31 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="container-page grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <Link href="/#products" className="inline-flex items-center gap-2 text-sm text-light/60 hover:text-primary">
-              <ArrowLeft size={16} /> All products
+            <Link href={to("/#products")} className="inline-flex items-center gap-2 text-sm text-light/60 hover:text-primary">
+              <ArrowLeft size={16} /> {t.allProducts}
             </Link>
-            <p className="eyebrow mt-8">Case study · {p.sector}</p>
+            <p className="eyebrow mt-8">
+              {t.eyebrow} · {dict.work.sectors[p.sector]}
+            </p>
             <h1 className="mt-3 text-5xl md:text-6xl">{p.name}</h1>
             <p className="mt-4 text-2xl text-light/85">{p.tagline}</p>
             {p.summary && <p className="mt-6 text-lg leading-relaxed text-light/65">{p.summary}</p>}
             <dl className="mt-8 grid gap-4 text-sm sm:grid-cols-2">
               {p.role && (
                 <div>
-                  <dt className="text-light/40">Role</dt>
+                  <dt className="text-light/40">{t.role}</dt>
                   <dd className="mt-1 text-light/85">{p.role}</dd>
                 </div>
               )}
               {p.status && (
                 <div>
-                  <dt className="text-light/40">Status</dt>
+                  <dt className="text-light/40">{t.status}</dt>
                   <dd className="mt-1 text-light/85">{p.status}</dd>
                 </div>
               )}
               {p.platforms && (
                 <div className="sm:col-span-2">
-                  <dt className="text-light/40">Platforms</dt>
+                  <dt className="text-light/40">{t.platforms}</dt>
                   <dd className="mt-1 text-light/85">{p.platforms.join(" · ")}</dd>
                 </div>
               )}
@@ -126,8 +148,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       {p.features && (
         <section className="container-page mt-24">
           <Reveal>
-            <p className="eyebrow">What it does</p>
-            <h2 className="mt-3 text-3xl md:text-4xl">Key features</h2>
+            <p className="eyebrow">{t.whatItDoes}</p>
+            <h2 className="mt-3 text-3xl md:text-4xl">{t.keyFeatures}</h2>
           </Reveal>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {p.features.map((f, i) => (
@@ -146,8 +168,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       {p.architecture && (
         <section className="container-page mt-24">
           <Reveal>
-            <p className="eyebrow">Under the hood</p>
-            <h2 className="mt-3 text-3xl md:text-4xl">Architecture</h2>
+            <p className="eyebrow">{t.underTheHood}</p>
+            <h2 className="mt-3 text-3xl md:text-4xl">{t.architecture}</h2>
           </Reveal>
           <ol className="mt-10 space-y-3">
             {p.architecture.map((layer, i) => (
@@ -167,9 +189,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </ol>
           <Reveal>
             <ul className="mt-10 flex flex-wrap gap-2">
-              {p.tech.map((t) => (
-                <li key={t} className="chip">
-                  {t}
+              {p.tech.map((tech) => (
+                <li key={tech} className="chip">
+                  {tech}
                 </li>
               ))}
             </ul>
@@ -181,11 +203,11 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <Reveal>
           <div className="card flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-12">
             <div>
-              <h2 className="text-2xl md:text-3xl">Want something like this?</h2>
-              <p className="mt-2 text-light/60">I can help you design, build and run it — end to end.</p>
+              <h2 className="text-2xl md:text-3xl">{t.ctaTitle}</h2>
+              <p className="mt-2 text-light/60">{t.ctaDesc}</p>
             </div>
-            <Button href="/#contact" variant="solid">
-              Get in touch
+            <Button href={to("/#contact")} variant="solid">
+              {t.ctaButton}
             </Button>
           </div>
         </Reveal>

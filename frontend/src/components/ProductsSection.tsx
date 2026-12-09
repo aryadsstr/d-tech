@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { products } from "@/data/projects";
+import { localizeProject, products } from "@/data/projects";
+import { localePath, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import DWarunkMockup from "./DWarunkMockup";
@@ -10,21 +12,22 @@ const visuals: Record<string, React.ReactNode> = {
   "d-warunk": <DWarunkMockup />,
 };
 
-export default function ProductsSection() {
+export default function ProductsSection({ lang }: { lang: Locale }) {
+  const t = getDict(lang).products;
   return (
     <section id="products" className="container-page py-24 md:py-32">
       <SectionHeading
-        eyebrow="Products"
+        eyebrow={t.eyebrow}
         title={
           <>
-            Things I&apos;ve <span className="text-gradient">built and run</span> myself
+            {t.titleA} <span className="text-gradient">{t.titleB}</span> {t.titleC}
           </>
         }
-        desc="Products I own end-to-end — from the idea and system design to the apps, the infrastructure and the people using them."
+        desc={t.desc}
       />
 
       <div className="space-y-10">
-        {products.map((p, i) => (
+        {products.map((base) => localizeProject(base, lang)).map((p, i) => (
           <Reveal key={p.slug}>
             <article className="card grid items-center gap-10 overflow-hidden p-8 md:p-12 lg:grid-cols-2">
               <div className={i % 2 ? "lg:order-2" : ""}>
@@ -61,10 +64,10 @@ export default function ProductsSection() {
                 <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
                   {p.features?.length ? (
                     <Link
-                      href={`/projects/${p.slug}`}
+                      href={localePath(lang, `/projects/${p.slug}`)}
                       className="group inline-flex items-center gap-2 font-semibold text-primary"
                     >
-                      Read the case study
+                      {t.caseStudy}
                       <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </Link>
                   ) : null}
@@ -89,7 +92,7 @@ export default function ProductsSection() {
         ))}
 
         <Reveal>
-          <p className="text-center text-sm text-light/45">More products are in the works — this list grows.</p>
+          <p className="text-center text-sm text-light/45">{t.more}</p>
         </Reveal>
       </div>
     </section>
