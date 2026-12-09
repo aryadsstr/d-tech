@@ -6,10 +6,12 @@ import { getDict } from "@/i18n/dictionaries";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import DWarunkMockup from "./DWarunkMockup";
+import DKantorMockup from "./DKantorMockup";
 
 /** Visual per produk; produk tanpa visual memakai kartu teks saja. */
 const visuals: Record<string, React.ReactNode> = {
   "d-warunk": <DWarunkMockup />,
+  "d-kantor": <DKantorMockup />,
 };
 
 export default function ProductsSection({ lang }: { lang: Locale }) {

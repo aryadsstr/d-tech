@@ -102,6 +102,65 @@ export const projects: Project[] = [
     ],
   },
 
+  {
+    slug: "d-kantor",
+    name: "D-Kantor",
+    kind: "product",
+    sector: "Enterprise",
+    tagline: "An all-in-one office suite for Indonesian companies — attendance to payroll.",
+    summary:
+      "D-Kantor is a multi-company SaaS that runs the daily paperwork of an office: GPS/QR attendance with shifts, leave and overtime, multi-level approvals, expense claims with receipt photos, cash advances and a full Indonesian payroll — BPJS contributions, PPh 21 with the 2024 TER rates and year-end reconciliation, and PDF payslips. Every company gets its own roles, data scopes and audit log.",
+    role: "Founder — product, system design, full-stack & DevOps",
+    status: "Live · web app",
+    platforms: ["Web · Employee & HR workspace", "Android · in development"],
+    tech: ["Laravel 12", "Inertia.js", "React 19", "TypeScript", "Tailwind CSS 4", "MySQL 8", "Pest", "Docker"],
+    links: [{ label: "Visit D-Kantor", href: "https://kantor.d-tech.works" }],
+    seo: {
+      alternateName: ["DKantor", "D Kantor"],
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      keywords: ["D-Kantor", "aplikasi HRIS", "aplikasi absensi", "aplikasi penggajian", "PPh 21 TER", "BPJS", "HR software Indonesia"],
+    },
+    highlights: [
+      { value: "Multi-tenant", label: "companies, roles & data scopes" },
+      { value: "PPh 21 TER", label: "payroll with BPJS & year-end tax" },
+      { value: "N-level", label: "configurable approval flows" },
+      { value: "ID / EN", label: "bilingual, 2FA, audit log" },
+    ],
+    features: [
+      {
+        title: "Attendance that fits real shifts",
+        desc: "Clock in with GPS geofencing or rotating QR codes and a selfie, shift schedules with overrides and public holidays, automatic late/absent detection and approved overtime.",
+      },
+      {
+        title: "One approval engine for everything",
+        desc: "Leave, overtime, expense claims and cash advances run through the same multi-step flows — direct manager, department head, role or a named person — with an inbox, badges and full history.",
+      },
+      {
+        title: "Leave, claims & cash advances",
+        desc: "Leave balances with carry-over and half days, expense claims with receipt photos and per-category limits, and cash advances with policies, disbursement and an instalment schedule.",
+      },
+      {
+        title: "Indonesian payroll",
+        desc: "Pro-rated salaries, fixed and per-day allowances, overtime per Kepmenaker 102/2004, BPJS Health & Employment with wage caps, PPh 21 using the PP 58/2023 TER rates with December reconciliation, and PDF payslips.",
+      },
+      {
+        title: "Built for many companies",
+        desc: "Each tenant has its own org chart, roles and permissions with data scopes (own, division, department, company), two-factor login and an audit trail of every change.",
+      },
+      {
+        title: "Bilingual by design",
+        desc: "Every screen, email and PDF is available in Bahasa Indonesia and English, following the user's choice.",
+      },
+    ],
+    architecture: [
+      { layer: "Client", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Flutter app (in progress)"] },
+      { layer: "Backend", items: ["Laravel 12", "Multi-tenant scopes + spatie/permission", "Approval engine & scheduler"] },
+      { layer: "Domain", items: ["Payroll: PPh 21 TER, BPJS, overtime", "Attendance & leave rules", "PDF payslips (dompdf)"] },
+      { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Pest test suite"] },
+    ],
+  },
+
   // ───────────────────────────── Client work ─────────────────────────────
   {
     slug: "who-partners-platform",

@@ -54,6 +54,53 @@ export const projectsId: Record<string, Partial<Translatable>> = {
       { layer: "Data & infra", items: ["MySQL 8 (geo)", "Redis", "Docker Compose + Caddy"] },
     ],
   },
+  "d-kantor": {
+    tagline: "Satu aplikasi untuk urusan kantor perusahaan Indonesia — dari absensi sampai penggajian.",
+    summary:
+      "D-Kantor adalah SaaS multi-perusahaan untuk administrasi kantor sehari-hari: absensi GPS/QR dengan shift, cuti dan lembur, persetujuan bertingkat, reimburse dengan foto struk, kasbon, serta penggajian lengkap sesuai aturan Indonesia — iuran BPJS, PPh 21 tarif TER 2024 dengan perhitungan akhir tahun, dan slip gaji PDF. Setiap perusahaan punya peran, cakupan data, dan log audit sendiri.",
+    role: "Founder — produk, desain sistem, full-stack & DevOps",
+    status: "Live · aplikasi web",
+    platforms: ["Web · Ruang kerja karyawan & HR", "Android · sedang dikembangkan"],
+    links: [{ label: "Kunjungi D-Kantor", href: "https://kantor.d-tech.works" }],
+    highlights: [
+      { value: "Multi-tenant", label: "perusahaan, peran & cakupan data" },
+      { value: "PPh 21 TER", label: "penggajian dengan BPJS & pajak akhir tahun" },
+      { value: "Bertingkat", label: "alur persetujuan yang bisa diatur" },
+      { value: "ID / EN", label: "dua bahasa, 2FA, log audit" },
+    ],
+    features: [
+      {
+        title: "Absensi yang pas dengan shift nyata",
+        desc: "Absen dengan geofence GPS atau QR yang berganti dan swafoto, jadwal shift dengan jadwal khusus dan libur nasional, deteksi terlambat/alpa otomatis, serta lembur yang disetujui.",
+      },
+      {
+        title: "Satu mesin persetujuan untuk semua",
+        desc: "Cuti, lembur, reimburse, dan kasbon melewati alur bertingkat yang sama — atasan langsung, kepala departemen, peran, atau orang tertentu — lengkap dengan kotak masuk, badge, dan riwayat.",
+      },
+      {
+        title: "Cuti, reimburse & kasbon",
+        desc: "Saldo cuti dengan carry-over dan setengah hari, klaim reimburse dengan foto struk dan batas per kategori, serta kasbon dengan kebijakan, pencairan, dan jadwal cicilan.",
+      },
+      {
+        title: "Penggajian sesuai aturan Indonesia",
+        desc: "Gaji prorata, tunjangan tetap dan per hari hadir, lembur sesuai Kepmenaker 102/2004, BPJS Kesehatan & Ketenagakerjaan dengan batas upah, PPh 21 tarif TER PP 58/2023 dengan perhitungan Desember, dan slip gaji PDF.",
+      },
+      {
+        title: "Dibuat untuk banyak perusahaan",
+        desc: "Setiap perusahaan punya struktur organisasi, peran, dan hak akses dengan cakupan data (sendiri, divisi, departemen, perusahaan), login dua langkah, dan jejak audit setiap perubahan.",
+      },
+      {
+        title: "Dua bahasa sejak awal",
+        desc: "Semua layar, email, dan PDF tersedia dalam Bahasa Indonesia dan Inggris sesuai pilihan pengguna.",
+      },
+    ],
+    architecture: [
+      { layer: "Klien", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Aplikasi Flutter (sedang dibuat)"] },
+      { layer: "Backend", items: ["Laravel 12", "Multi-tenant + spatie/permission", "Mesin persetujuan & penjadwal"] },
+      { layer: "Domain", items: ["Penggajian: PPh 21 TER, BPJS, lembur", "Aturan absensi & cuti", "Slip gaji PDF (dompdf)"] },
+      { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Test Pest"] },
+    ],
+  },
   "who-partners-platform": { tagline: "Platform kolaborasi untuk pengelolaan data pandemi." },
   "smart-city-kendari": { tagline: "Sistem IoT dan dasbor yang mengintegrasikan layanan kota." },
   "smart-city-batu": { tagline: "Sistem IoT dan dasbor yang mengintegrasikan layanan kota." },
