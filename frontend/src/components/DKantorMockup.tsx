@@ -31,7 +31,7 @@ function Browser() {
         <span className="ml-3 rounded-md bg-white/5 px-3 py-0.5 text-[10px] text-white/40">kantor.d-tech.works</span>
       </div>
       <div className="flex text-[10px] text-white/80">
-        <aside className="w-28 shrink-0 space-y-1 border-r border-white/5 p-2.5">
+        <aside className="hidden w-28 shrink-0 space-y-1 border-r border-white/5 p-2.5 sm:block">
           <p className="mb-2 font-semibold text-lime-300">D-Kantor</p>
           {nav.map(({ icon: Icon, label, active, badge }) => (
             <p
@@ -43,7 +43,7 @@ function Browser() {
             </p>
           ))}
         </aside>
-        <main className="flex-1 space-y-2.5 p-3">
+        <main className="min-w-0 flex-1 space-y-2.5 p-3">
           <p className="font-mono text-[8px] tracking-[0.25em] text-lime-300">DASBOR</p>
           <div className="grid grid-cols-3 gap-2">
             {[

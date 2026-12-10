@@ -87,7 +87,7 @@ export default function ProjectPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="relative overflow-hidden pb-16 pt-32">
         <div className="grid-bg absolute inset-0 -z-10" />
-        <div className="container-page grid items-center gap-12 lg:grid-cols-2">
+        <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <Link href={to("/#products")} className="inline-flex items-center gap-2 text-sm text-light/60 hover:text-primary">
               <ArrowLeft size={16} /> {t.allProducts}
@@ -98,7 +98,7 @@ export default function ProjectPage({ params }: Props) {
             <h1 className="mt-3 text-5xl md:text-6xl">{p.name}</h1>
             <p className="mt-4 text-2xl text-light/85">{p.tagline}</p>
             {p.summary && <p className="mt-6 text-lg leading-relaxed text-light/65">{p.summary}</p>}
-            <dl className="mt-8 grid gap-4 text-sm sm:grid-cols-2">
+            <dl className="mt-8 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
               {p.role && (
                 <div>
                   <dt className="text-light/40">{t.role}</dt>
@@ -134,7 +134,7 @@ export default function ProjectPage({ params }: Props) {
 
       {p.highlights && (
         <section className="container-page">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {p.highlights.map((h, i) => (
               <Reveal key={h.label} delay={i * 0.06}>
                 <li className="card h-full p-6">
@@ -153,7 +153,7 @@ export default function ProjectPage({ params }: Props) {
             <p className="eyebrow">{t.whatItDoes}</p>
             <h2 className="mt-3 text-3xl md:text-4xl">{t.keyFeatures}</h2>
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {p.features.map((f, i) => (
               <Reveal key={f.title} delay={(i % 3) * 0.06}>
                 <div className="card h-full p-6">
@@ -176,7 +176,7 @@ export default function ProjectPage({ params }: Props) {
           <ol className="mt-10 space-y-3">
             {p.architecture.map((layer, i) => (
               <Reveal key={layer.layer} delay={i * 0.06}>
-                <li className="card grid gap-4 p-5 md:grid-cols-[180px_1fr] md:items-center">
+                <li className="card grid grid-cols-1 gap-4 p-5 md:grid-cols-[180px_1fr] md:items-center">
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{layer.layer}</p>
                   <ul className="flex flex-wrap gap-2">
                     {layer.items.map((it) => (

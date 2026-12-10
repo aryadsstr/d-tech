@@ -31,7 +31,7 @@ export default function ProductsSection({ lang }: { lang: Locale }) {
       <div className="space-y-10">
         {products.map((base) => localizeProject(base, lang)).map((p, i) => (
           <Reveal key={p.slug}>
-            <article className="card grid items-center gap-10 overflow-hidden p-8 md:p-12 lg:grid-cols-2">
+            <article className="card grid grid-cols-1 items-center gap-10 overflow-hidden p-6 sm:p-8 md:p-12 lg:grid-cols-2">
               <div className={i % 2 ? "lg:order-2" : ""}>
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="text-3xl">{p.name}</h3>
