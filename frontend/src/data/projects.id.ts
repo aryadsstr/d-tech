@@ -57,7 +57,7 @@ export const projectsId: Record<string, Partial<Translatable>> = {
   "d-kantor": {
     tagline: "Satu aplikasi untuk urusan kantor perusahaan Indonesia — dari absensi dan penggajian sampai proyek dan chat tim.",
     summary:
-      "D-Kantor adalah SaaS multi-perusahaan untuk administrasi kantor sehari-hari: absensi GPS/QR dengan shift, cuti dan lembur, persetujuan bertingkat, reimburse dengan foto struk, kasbon, serta penggajian lengkap sesuai aturan Indonesia — iuran BPJS, PPh 21 tarif TER 2024 dengan perhitungan akhir tahun, dan slip gaji PDF. Di atasnya ada board proyek ala Jira, laporan kerja harian, penilaian kinerja KPI/OKR & 360°, serta chat tim ala Discord dengan telepon suara dalam aplikasi dan notifikasi push browser. Setiap perusahaan punya peran, cakupan data, dan log audit sendiri.",
+      "D-Kantor adalah SaaS multi-perusahaan untuk administrasi kantor sehari-hari: absensi GPS/QR dengan shift, cuti dan lembur, persetujuan bertingkat, reimburse dengan foto struk, kasbon, serta penggajian lengkap sesuai aturan Indonesia — iuran BPJS, PPh 21 tarif TER 2024 dengan perhitungan akhir tahun, dan slip gaji PDF. Di atasnya ada board proyek ala Jira, laporan kerja harian, penilaian kinerja KPI/OKR & 360°, serta chat tim ala Discord dengan telepon suara/video dan rapat LiveKit. Siklus SDM dan operasional juga tercakup — rekrutmen ATS dengan halaman karier publik, checklist onboarding/offboarding, dokumen karyawan, manajemen aset, survei engagement, pengadaan, inventaris multi gudang, pengeluaran & anggaran, kontrak, booking ruang, dan basis pengetahuan — ditambah lapisan platform: SSO (Google, Microsoft, OIDC), API publik dengan webhook, kebijakan keamanan lanjutan, pembuat formulir & field kustom tanpa kode, serta berkas transfer massal bank untuk gaji. Setiap perusahaan punya peran, cakupan data, dan log audit sendiri.",
     role: "Founder — produk, desain sistem, full-stack & DevOps",
     status: "Live · aplikasi web",
     platforms: ["Web · Ruang kerja karyawan & HR", "Android · sedang dikembangkan"],
@@ -65,7 +65,8 @@ export const projectsId: Record<string, Partial<Translatable>> = {
     highlights: [
       { value: "Multi-tenant", label: "perusahaan, peran & cakupan data" },
       { value: "PPh 21 TER", label: "penggajian dengan BPJS & pajak akhir tahun" },
-      { value: "Realtime", label: "chat tim, telepon suara & push" },
+      { value: "40+ modul", label: "SDM, operasional & platform" },
+      { value: "Realtime", label: "chat tim, telepon & rapat" },
       { value: "ID / EN", label: "dua bahasa, 2FA, log audit" },
     ],
     features: [
@@ -102,6 +103,18 @@ export const projectsId: Record<string, Partial<Translatable>> = {
         desc: "Setiap perusahaan punya struktur organisasi, peran, dan hak akses dengan cakupan data (sendiri, divisi, departemen, perusahaan), login dua langkah, dan jejak audit setiap perubahan.",
       },
       {
+        title: "Dari rekrutmen sampai offboarding",
+        desc: "Rekrutmen ATS dengan kanban kandidat, wawancara lewat rapat video bawaan, dan halaman karier publik; sekali klik kandidat menjadi karyawan lengkap dengan checklist onboarding. Offboarding otomatis memuat aset yang harus dikembalikan dan menonaktifkan akun saat selesai. Dokumen karyawan dengan pengingat kedaluwarsa, serah terima & perawatan aset, survei pulse/eNPS anonim, apresiasi, dan kotak saran.",
+      },
+      {
+        title: "Operasional kantor",
+        desc: "Permintaan pembelian yang melewati persetujuan menjadi purchase order, penerimaan barang ke inventaris multi gudang dengan harga pokok rata-rata dan stock opname, pengeluaran terhadap anggaran bulanan, kontrak dengan riwayat versi dan pengingat perpanjangan, booking ruang & kendaraan tanpa bentrok, serta basis pengetahuan Markdown dengan revisi.",
+      },
+      {
+        title: "Platform, integrasi & keamanan",
+        desc: "SSO dengan Google Workspace, Microsoft Entra, atau penyedia OIDC lain (PKCE, akun otomatis), API publik baca-saja dengan kunci berizin dan webhook bertanda tangan HMAC, kebijakan password/2FA/IP allowlist/timeout dengan riwayat login, pembuat formulir & field kustom tanpa kode, serta batch pencairan gaji dalam format transfer massal BCA, Mandiri, BNI, atau BRI.",
+      },
+      {
         title: "Dua bahasa sejak awal",
         desc: "Semua layar, email, dan PDF tersedia dalam Bahasa Indonesia dan Inggris sesuai pilihan pengguna.",
       },
@@ -109,7 +122,8 @@ export const projectsId: Record<string, Partial<Translatable>> = {
     architecture: [
       { layer: "Klien", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Aplikasi Flutter (sedang dibuat)"] },
       { layer: "Backend", items: ["Laravel 12", "Multi-tenant + spatie/permission", "Mesin persetujuan & penjadwal"] },
-      { layer: "Domain", items: ["Penggajian: PPh 21 TER, BPJS, lembur", "Aturan absensi & cuti", "Skor kinerja", "Slip gaji PDF (dompdf)"] },
+      { layer: "Domain", items: ["Penggajian: PPh 21 TER, BPJS, lembur", "Aturan absensi & cuti", "Pengadaan, inventaris & kontrak", "Skor kinerja", "Slip gaji PDF (dompdf)"] },
+      { layer: "Integrasi", items: ["SSO OIDC (PKCE)", "REST API publik + kunci berizin", "Webhook bertanda tangan HMAC dengan retry"] },
       { layer: "Realtime", items: ["Laravel Reverb (WebSocket)", "WebRTC + TURN", "Web Push (VAPID)"] },
       { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Test Pest"] },
     ],

@@ -109,22 +109,23 @@ export const projects: Project[] = [
     sector: "Enterprise",
     tagline: "An all-in-one office suite for Indonesian companies — attendance and payroll to projects and team chat.",
     summary:
-      "D-Kantor is a multi-company SaaS that runs the daily paperwork of an office: GPS/QR attendance with shifts, leave and overtime, multi-level approvals, expense claims with receipt photos, cash advances and a full Indonesian payroll — BPJS contributions, PPh 21 with the 2024 TER rates and year-end reconciliation, and PDF payslips. On top of that sit Jira-style project boards, daily work reports, KPI/OKR and 360° performance reviews, and Discord-style team chat with in-app voice calls and browser push notifications. Every company gets its own roles, data scopes and audit log.",
+      "D-Kantor is a multi-company SaaS that runs the daily paperwork of an office: GPS/QR attendance with shifts, leave and overtime, multi-level approvals, expense claims with receipt photos, cash advances and a full Indonesian payroll — BPJS contributions, PPh 21 with the 2024 TER rates and year-end reconciliation, and PDF payslips. On top of that sit Jira-style project boards, daily work reports, KPI/OKR and 360° performance reviews, and Discord-style team chat with voice/video calls and LiveKit meetings. It also covers the wider HR and operations cycle — recruitment ATS with a public careers page, onboarding/offboarding checklists, employee documents, asset tracking, engagement surveys, procurement, multi-warehouse inventory, expenses & budgets, contracts, room booking and a knowledge base — plus a platform layer with SSO (Google, Microsoft, OIDC), a public API with webhooks, advanced security policies, no-code form and custom-field builders, and bank bulk-transfer files for payroll. Every company gets its own roles, data scopes and audit log.",
     role: "Founder — product, system design, full-stack & DevOps",
     status: "Live · web app",
     platforms: ["Web · Employee & HR workspace", "Android · in development"],
-    tech: ["Laravel 12", "Inertia.js", "React 19", "TypeScript", "Tailwind CSS 4", "Laravel Reverb", "WebRTC", "Web Push", "MySQL 8", "Pest", "Docker"],
+    tech: ["Laravel 12", "Inertia.js", "React 19", "TypeScript", "Tailwind CSS 4", "Laravel Reverb", "WebRTC", "LiveKit", "OpenID Connect", "Web Push", "MySQL 8", "Pest", "Docker"],
     links: [{ label: "Visit D-Kantor", href: "https://kantor.d-tech.works" }],
     seo: {
       alternateName: ["DKantor", "D Kantor"],
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      keywords: ["D-Kantor", "aplikasi HRIS", "aplikasi absensi", "aplikasi penggajian", "PPh 21 TER", "BPJS", "aplikasi manajemen proyek", "penilaian kinerja KPI OKR", "chat kantor", "HR software Indonesia"],
+      keywords: ["D-Kantor", "aplikasi HRIS", "aplikasi absensi", "aplikasi penggajian", "PPh 21 TER", "BPJS", "aplikasi manajemen proyek", "penilaian kinerja KPI OKR", "chat kantor", "HR software Indonesia", "aplikasi rekrutmen ATS", "aplikasi inventaris", "aplikasi pengadaan barang", "SSO karyawan"],
     },
     highlights: [
       { value: "Multi-tenant", label: "companies, roles & data scopes" },
       { value: "PPh 21 TER", label: "payroll with BPJS & year-end tax" },
-      { value: "Realtime", label: "team chat, voice calls & push" },
+      { value: "40+ modules", label: "HR, operations & platform" },
+      { value: "Realtime", label: "team chat, calls & meetings" },
       { value: "ID / EN", label: "bilingual, 2FA, audit log" },
     ],
     features: [
@@ -161,6 +162,18 @@ export const projects: Project[] = [
         desc: "Each tenant has its own org chart, roles and permissions with data scopes (own, division, department, company), two-factor login and an audit trail of every change.",
       },
       {
+        title: "Recruitment to offboarding",
+        desc: "A recruitment ATS with a kanban of candidates, interviews with built-in video meetings and a public careers page; one click turns a hire into an employee with an onboarding checklist. Offboarding pulls in assets to return and deactivates the account when done. Employee documents with expiry reminders, asset handover and maintenance, anonymous pulse/eNPS surveys, kudos and a suggestion box.",
+      },
+      {
+        title: "Office operations",
+        desc: "Purchase requests that go through approvals into purchase orders, goods receipt into multi-warehouse inventory with weighted-average cost and stock counts, expenses against monthly budgets, contracts with version history and renewal reminders, clash-free room and vehicle booking, and a Markdown knowledge base with revisions.",
+      },
+      {
+        title: "Platform, integrations & security",
+        desc: "SSO with Google Workspace, Microsoft Entra or any OIDC provider (PKCE, auto-provisioning), a read-only public API with scoped keys and HMAC-signed webhooks, password/2FA/IP-allowlist/idle-timeout policies with sign-in history, no-code form and custom-field builders, and payroll disbursement batches exported as BCA, Mandiri, BNI or BRI bulk-transfer files.",
+      },
+      {
         title: "Bilingual by design",
         desc: "Every screen, email and PDF is available in Bahasa Indonesia and English, following the user's choice.",
       },
@@ -168,7 +181,8 @@ export const projects: Project[] = [
     architecture: [
       { layer: "Client", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Flutter app (in progress)"] },
       { layer: "Backend", items: ["Laravel 12", "Multi-tenant scopes + spatie/permission", "Approval engine & scheduler"] },
-      { layer: "Domain", items: ["Payroll: PPh 21 TER, BPJS, overtime", "Attendance & leave rules", "Performance scoring", "PDF payslips (dompdf)"] },
+      { layer: "Domain", items: ["Payroll: PPh 21 TER, BPJS, overtime", "Attendance & leave rules", "Procurement, inventory & contracts", "Performance scoring", "PDF payslips (dompdf)"] },
+      { layer: "Integrations", items: ["OIDC SSO (PKCE)", "Public REST API + scoped keys", "HMAC-signed webhooks with retries"] },
       { layer: "Realtime", items: ["Laravel Reverb (WebSocket)", "WebRTC + TURN", "Web Push (VAPID)"] },
       { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Pest test suite"] },
     ],
