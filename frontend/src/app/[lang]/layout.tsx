@@ -24,7 +24,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const t = getDict(lang).meta;
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: t.title, template: `%s | ${site.name}` },
+    title: { default: t.title, template: `%s — ${site.name}` },
     description: t.description,
     keywords: [
       "Arya Disastra",

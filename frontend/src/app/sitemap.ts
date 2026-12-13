@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const abs = (path: string) => `${siteUrl}${path === "/" ? "/" : path}`;
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
+    { path: "/projects", priority: 0.9, changeFrequency: "weekly" },
     ...caseStudies.map((p) => ({ path: `/projects/${p.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
   ];
 

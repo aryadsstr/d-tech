@@ -7,14 +7,15 @@ import type { Sector } from "@/data/projects";
  */
 const en = {
   meta: {
-    title: "Arya Disastra | D-Tech — Future In Our Hands",
+    // Satu format judul di semua situs (D-Tech, D-Warunk, D-Kantor): beranda "D-Tech — …", halaman lain "Halaman — D-Tech".
+    title: "D-Tech — Arya Disastra, Fullstack Developer & DevOps Engineer",
     description:
       "D-Tech is the digital studio of Arya Disastra — system analyst, fullstack developer and DevOps engineer from Bandung, building scalable web, mobile and cloud products end-to-end.",
   },
   nav: {
     products: "Products",
     services: "Services",
-    work: "Work",
+    work: "Projects",
     about: "About",
     contact: "Contact",
     openMenu: "Open menu",
@@ -125,7 +126,8 @@ const en = {
   },
   project: {
     caseStudy: "case study",
-    allProducts: "All products",
+    pageTitle: "{name} case study",
+    allProducts: "All projects",
     eyebrow: "Case study",
     role: "Role",
     status: "Status",
@@ -143,6 +145,12 @@ const en = {
     desc: "The page you're looking for doesn't exist.",
     back: "Back to home",
   },
+  projects: {
+    title: "Projects & case studies",
+    eyebrow: "Portfolio",
+    heading: "Projects",
+    desc: "Products I build and run myself — like D-Warunk and D-Kantor — plus the government, enterprise and manufacturing systems I've delivered for clients.",
+  },
   og: { title: "Building the future with code." },
 };
 
@@ -150,14 +158,14 @@ export type Dict = typeof en;
 
 const id: Dict = {
   meta: {
-    title: "Arya Disastra | D-Tech — Future In Our Hands",
+    title: "D-Tech — Arya Disastra, Developer Aplikasi & DevOps di Bandung",
     description:
       "D-Tech adalah studio digital Arya Disastra — system analyst, fullstack developer, dan DevOps engineer dari Bandung yang membangun produk web, mobile, dan cloud yang skalabel dari ujung ke ujung.",
   },
   nav: {
     products: "Produk",
     services: "Layanan",
-    work: "Portofolio",
+    work: "Proyek",
     about: "Tentang",
     contact: "Kontak",
     openMenu: "Buka menu",
@@ -268,7 +276,8 @@ const id: Dict = {
   },
   project: {
     caseStudy: "studi kasus",
-    allProducts: "Semua produk",
+    pageTitle: "Studi kasus {name}",
+    allProducts: "Semua proyek",
     eyebrow: "Studi kasus",
     role: "Peran",
     status: "Status",
@@ -285,6 +294,12 @@ const id: Dict = {
     title: "Tersesat di luar angkasa.",
     desc: "Halaman yang kamu cari tidak ada.",
     back: "Kembali ke beranda",
+  },
+  projects: {
+    title: "Proyek & studi kasus",
+    eyebrow: "Portofolio",
+    heading: "Proyek",
+    desc: "Produk yang saya bangun dan jalankan sendiri — seperti D-Warunk dan D-Kantor — serta sistem pemerintahan, korporat, dan manufaktur yang sudah saya kerjakan untuk klien.",
   },
   og: { title: "Membangun masa depan lewat kode." },
 };

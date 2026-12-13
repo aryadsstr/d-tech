@@ -7,7 +7,7 @@ export const site = {
   name: "D-Tech",
   owner: "Arya Disastra",
   tagline: "Future In Our Hands",
-  title: "Arya Disastra | D-Tech — Future In Our Hands",
+  title: "D-Tech — Arya Disastra, Fullstack Developer & DevOps Engineer",
   description:
     "D-Tech is the digital studio of Arya Disastra — system analyst, fullstack developer and DevOps engineer from Bandung, building scalable web, mobile and cloud products end-to-end.",
   roles: ["System Analyst", "Fullstack Developer", "DevOps Engineer"],
@@ -24,7 +24,7 @@ export function navItems(lang: Locale) {
   return [
     { name: t.products, href: localePath(lang, "/#products") },
     { name: t.services, href: localePath(lang, "/#services") },
-    { name: t.work, href: localePath(lang, "/#work") },
+    { name: t.work, href: localePath(lang, "/projects") },
     { name: t.about, href: localePath(lang, "/#about") },
     { name: t.contact, href: localePath(lang, "/#contact") },
   ];

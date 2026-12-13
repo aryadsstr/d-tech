@@ -34,7 +34,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!p) return {};
   const path = `/projects/${p.slug}`;
   return {
-    title: `${p.name} — ${getDict(params.lang).project.caseStudy}`,
+    title: getDict(params.lang).project.pageTitle.replace("{name}", p.name),
     description: `${p.tagline} ${p.summary ?? ""}`.trim().slice(0, 300),
     alternates: { canonical: localePath(params.lang, path), languages: languageAlternates(path) },
     keywords: p.seo?.keywords,
@@ -77,7 +77,8 @@ export default function ProjectPage({ params }: Props) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: site.name, item: homeUrl },
-        { "@type": "ListItem", position: 2, name: p.name, item: pageUrl },
+        { "@type": "ListItem", position: 2, name: dict.projects.heading, item: `${siteUrl}${to("/projects")}` },
+        { "@type": "ListItem", position: 3, name: p.name, item: pageUrl },
       ],
     },
   ];
@@ -89,7 +90,7 @@ export default function ProjectPage({ params }: Props) {
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <Link href={to("/#products")} className="inline-flex items-center gap-2 text-sm text-light/60 hover:text-primary">
+            <Link href={to("/projects")} className="inline-flex items-center gap-2 text-sm text-light/60 hover:text-primary">
               <ArrowLeft size={16} /> {t.allProducts}
             </Link>
             <p className="eyebrow mt-8">
