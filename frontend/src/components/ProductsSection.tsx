@@ -7,11 +7,13 @@ import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import DWarunkMockup from "./DWarunkMockup";
 import DKantorMockup from "./DKantorMockup";
+import DTokoMockup from "./DTokoMockup";
 
 /** Visual per produk; produk tanpa visual memakai kartu teks saja. */
 const visuals: Record<string, React.ReactNode> = {
   "d-warunk": <DWarunkMockup />,
   "d-kantor": <DKantorMockup />,
+  "d-toko": <DTokoMockup />,
 };
 
 export default function ProductsSection({ lang }: { lang: Locale }) {

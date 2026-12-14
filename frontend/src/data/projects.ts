@@ -197,6 +197,49 @@ export const projects: Project[] = [
     ],
   },
 
+  {
+    slug: "d-toko",
+    name: "D-Toko",
+    kind: "product",
+    sector: "Commerce",
+    tagline: "Online store, inventory and point of sale in one — for Indonesian small shops.",
+    summary:
+      "D-Toko is a multi-store SaaS that gives a small shop everything it needs to sell online and offline from one stock. Each store gets its own storefront at toko.d-tech.works/<store> with SEO, cart and guest checkout; orders run through manual shipping fees, Midtrans or bank transfer with proof upload, and live tracking links. Behind it sit a full catalog with variants, SKU and barcodes, multi-warehouse inventory with weighted-average cost, stock counts, suppliers and purchase orders, and a web POS with cash sessions — all sharing the same stock, so online reservations and counter sales never oversell. Owners follow sales per channel, best sellers, gross profit and stock value, while the Android app lets staff process orders, scan barcodes, adjust stock and ring up sales with a Bluetooth thermal printer. Stores subscribe at one flat monthly price with a free trial.",
+    role: "Founder — product, system design, full-stack, mobile & DevOps",
+    status: "Live · web app",
+    platforms: ["Web · Storefront per store", "Web · Store back office & POS", "Android · Owner & staff app"],
+    tech: ["Laravel 12", "Inertia.js", "React 19", "TypeScript", "Tailwind CSS 4", "Flutter", "Midtrans", "FCM", "ESC/POS Bluetooth", "MySQL 8", "Pest", "Docker"],
+    links: [{ label: "Visit D-Toko", href: "https://toko.d-tech.works" }],
+    seo: {
+      alternateName: ["DToko", "D Toko"],
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, Android",
+      keywords: ["D-Toko", "aplikasi toko online", "aplikasi kasir", "aplikasi POS", "aplikasi stok barang", "toko online UMKM", "kasir printer bluetooth", "inventory SaaS Indonesia"],
+    },
+    highlights: [
+      { value: "1 stock", label: "shared by storefront & POS" },
+      { value: "Multi-store", label: "own storefront, staff & roles" },
+      { value: "HPP", label: "weighted-average cost & gross profit" },
+      { value: "Android", label: "orders, barcode scan & thermal printing" },
+    ],
+    features: [
+      { title: "A storefront for every store", desc: "Each store gets /<slug> with categories, search, variant pickers, cart and guest checkout, plus meta tags, Open Graph, Product JSON-LD and a per-store sitemap. Logo, banner, accent colour and contact details are set by the owner." },
+      { title: "Orders & payments", desc: "Stock is reserved on order and released on cancel or expiry. Shipping fees can be flat, per city or confirmed by the store; buyers pay through Midtrans or bank transfer with proof upload, and follow every step on a tracking link with email updates and PDF invoices." },
+      { title: "Catalog & inventory", desc: "Products with option-based variants, SKU and barcodes, CSV import/export; stock per variant per warehouse with transfers, adjustments, stock counts, low-stock alerts, suppliers and purchase orders received in parts at weighted-average cost." },
+      { title: "Web point of sale", desc: "Scan or search, item and order discounts, cash, QRIS, transfer or card, change calculation, receipts and cash sessions with opening float, cash in/out and counted-cash difference — drawing on the same stock as online orders." },
+      { title: "Reports that answer real questions", desc: "Sales recognised when paid, split by online and POS, best sellers, gross profit from cost of goods, stock value per warehouse and CSV exports, with a dashboard that compares today with yesterday." },
+      { title: "Android app for owners and staff", desc: "Push notifications for new orders and transfer proofs, order processing, barcode lookup with the camera, stock adjustments and a full cashier flow that prints to 58/80 mm Bluetooth thermal printers. Tabs follow each person's permissions." },
+      { title: "Subscriptions & platform", desc: "One monthly price per store with a free trial, negotiated prices, grace days, reminders and renewals managed from a superadmin panel; a lapsed store pauses its back office and storefront while past order links keep working." },
+      { title: "Bilingual by design", desc: "Back office, storefront, emails, push notifications and the mobile app are available in Bahasa Indonesia and English." },
+    ],
+    architecture: [
+      { layer: "Clients", items: ["Storefront (Inertia + React, SSR-friendly SEO)", "Back office & POS (React 19 + TypeScript)", "Owner & staff app (Flutter)"] },
+      { layer: "Backend", items: ["Laravel 12", "Store tenancy + spatie/permission teams", "Stock ledger service (reserve / release / move)", "REST API v1 (Sanctum tokens)"] },
+      { layer: "Integrations", items: ["Midtrans Snap + webhooks", "Firebase Cloud Messaging (HTTP v1)", "ESC/POS over Bluetooth", "Email & PDF invoices"] },
+      { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Pest test suite"] },
+    ],
+  },
+
   // ───────────────────────────── Client work ─────────────────────────────
   {
     slug: "who-partners-platform",

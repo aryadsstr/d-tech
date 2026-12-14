@@ -149,7 +149,7 @@ const en = {
     title: "Projects & case studies",
     eyebrow: "Portfolio",
     heading: "Projects",
-    desc: "Products I build and run myself — like D-Warunk and D-Kantor — plus the government, enterprise and manufacturing systems I've delivered for clients.",
+    desc: "Products I build and run myself — like D-Warunk, D-Kantor and D-Toko — plus the government, enterprise and manufacturing systems I've delivered for clients.",
   },
   og: { title: "Building the future with code." },
 };
@@ -299,7 +299,7 @@ const id: Dict = {
     title: "Proyek & studi kasus",
     eyebrow: "Portofolio",
     heading: "Proyek",
-    desc: "Produk yang saya bangun dan jalankan sendiri — seperti D-Warunk dan D-Kantor — serta sistem pemerintahan, korporat, dan manufaktur yang sudah saya kerjakan untuk klien.",
+    desc: "Produk yang saya bangun dan jalankan sendiri — seperti D-Warunk, D-Kantor, dan D-Toko — serta sistem pemerintahan, korporat, dan manufaktur yang sudah saya kerjakan untuk klien.",
   },
   og: { title: "Membangun masa depan lewat kode." },
 };

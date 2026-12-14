@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
 import DWarunkMockup from "@/components/DWarunkMockup";
 import DKantorMockup from "@/components/DKantorMockup";
+import DTokoMockup from "@/components/DTokoMockup";
 import { site, siteUrl } from "@/lib/site";
 import { languageAlternates, localePath, ogLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
@@ -14,6 +15,7 @@ import { getDict } from "@/i18n/dictionaries";
 const visuals: Record<string, React.ReactNode> = {
   "d-warunk": <DWarunkMockup />,
   "d-kantor": <DKantorMockup />,
+  "d-toko": <DTokoMockup />,
 };
 
 type Props = { params: { lang: Locale; slug: string } };

@@ -39,6 +39,7 @@ export function generateMetadata({ params }: Props): Metadata {
       "Next.js Developer",
       "D-Warunk",
       "D-Kantor",
+      "D-Toko",
       ...(lang === "id" ? ["Jasa pembuatan aplikasi Bandung", "Developer aplikasi Bandung"] : []),
     ],
     authors: [{ name: site.owner, url: siteUrl }],

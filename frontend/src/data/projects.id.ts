@@ -54,6 +54,37 @@ export const projectsId: Record<string, Partial<Translatable>> = {
       { layer: "Data & infra", items: ["MySQL 8 (geo)", "Redis", "Docker Compose + Caddy"] },
     ],
   },
+  "d-toko": {
+    tagline: "Toko online, stok, dan kasir dalam satu aplikasi — untuk toko kecil di Indonesia.",
+    summary:
+      "D-Toko adalah SaaS multi-toko yang memberi toko kecil semua yang dibutuhkan untuk berjualan online dan offline dari satu stok. Setiap toko punya etalase sendiri di toko.d-tech.works/<toko> lengkap dengan SEO, keranjang, dan checkout tanpa akun; pesanan berjalan dengan ongkir manual, Midtrans atau transfer bank dengan unggah bukti, serta tautan lacak pesanan. Di belakangnya ada katalog lengkap dengan varian, SKU, dan barcode, inventaris multi gudang dengan HPP rata-rata tertimbang, stock opname, supplier dan pembelian, serta kasir (POS) web dengan sesi kas — semuanya memakai stok yang sama, sehingga stok yang dipesan online dan penjualan di kasir tidak pernah bentrok. Pemilik memantau penjualan per kanal, produk terlaris, laba kotor, dan nilai stok, sementara aplikasi Android membantu staf memproses pesanan, scan barcode, mengubah stok, dan berjualan dengan printer thermal Bluetooth. Toko berlangganan dengan satu harga bulanan dan masa uji coba gratis.",
+    role: "Founder — produk, desain sistem, full-stack, mobile & DevOps",
+    status: "Live · aplikasi web",
+    platforms: ["Web · Etalase per toko", "Web · Dasbor toko & kasir", "Android · Aplikasi pemilik & staf"],
+    links: [{ label: "Kunjungi D-Toko", href: "https://toko.d-tech.works" }],
+    highlights: [
+      { value: "1 stok", label: "dipakai etalase & kasir" },
+      { value: "Multi-toko", label: "etalase, staf & peran sendiri" },
+      { value: "HPP", label: "rata-rata tertimbang & laba kotor" },
+      { value: "Android", label: "pesanan, scan barcode & cetak struk" },
+    ],
+    features: [
+      { title: "Etalase untuk setiap toko", desc: "Setiap toko punya /<slug> dengan kategori, pencarian, pilihan varian, keranjang, dan checkout tanpa akun, plus meta tag, Open Graph, JSON-LD Product, dan sitemap per toko. Logo, banner, warna aksen, dan kontak diatur pemilik." },
+      { title: "Pesanan & pembayaran", desc: "Stok direservasi saat pesan dan dilepas saat batal atau kedaluwarsa. Ongkir bisa flat, per kota, atau dikonfirmasi toko; pembeli membayar lewat Midtrans atau transfer dengan unggah bukti, lalu memantau setiap langkah lewat tautan lacak, email, dan invoice PDF." },
+      { title: "Katalog & inventaris", desc: "Produk dengan varian berbasis opsi, SKU dan barcode, impor/ekspor CSV; stok per varian per gudang dengan transfer, penyesuaian, stock opname, peringatan stok menipis, supplier, dan pembelian yang diterima bertahap dengan HPP rata-rata tertimbang." },
+      { title: "Kasir (POS) web", desc: "Scan atau cari barang, diskon per item dan per transaksi, tunai, QRIS, transfer atau kartu, hitung kembalian, struk, dan sesi kas dengan kas awal, kas masuk/keluar, serta selisih kas — memakai stok yang sama dengan pesanan online." },
+      { title: "Laporan yang menjawab pertanyaan nyata", desc: "Penjualan diakui saat dibayar, dipisah online dan kasir, produk terlaris, laba kotor dari HPP, nilai stok per gudang, dan ekspor CSV, dengan dasbor yang membandingkan hari ini dengan kemarin." },
+      { title: "Aplikasi Android untuk pemilik & staf", desc: "Notifikasi pesanan baru dan bukti transfer, proses pesanan, cari barang dengan scan kamera, ubah stok, dan alur kasir lengkap yang mencetak ke printer thermal Bluetooth 58/80 mm. Menu mengikuti hak akses masing-masing." },
+      { title: "Langganan & platform", desc: "Satu harga bulanan per toko dengan uji coba gratis, harga nego, masa tenggang, pengingat, dan perpanjangan yang dikelola dari panel superadmin; toko yang habis masa aktifnya terkunci, tetapi tautan pesanan lama tetap bisa dibuka." },
+      { title: "Dua bahasa", desc: "Dasbor, etalase, email, notifikasi, dan aplikasi mobile tersedia dalam Bahasa Indonesia dan Inggris." },
+    ],
+    architecture: [
+      { layer: "Klien", items: ["Etalase (Inertia + React, SEO)", "Dasbor toko & kasir (React 19 + TypeScript)", "Aplikasi pemilik & staf (Flutter)"] },
+      { layer: "Backend", items: ["Laravel 12", "Tenant toko + spatie/permission teams", "Layanan buku stok (reservasi / lepas / mutasi)", "REST API v1 (token Sanctum)"] },
+      { layer: "Integrasi", items: ["Midtrans Snap + webhook", "Firebase Cloud Messaging (HTTP v1)", "ESC/POS lewat Bluetooth", "Email & invoice PDF"] },
+      { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Test Pest"] },
+    ],
+  },
   "d-kantor": {
     tagline: "Satu aplikasi untuk urusan kantor perusahaan Indonesia — dari absensi dan penggajian sampai proyek dan chat tim.",
     summary:
