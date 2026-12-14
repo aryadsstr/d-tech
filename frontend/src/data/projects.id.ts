@@ -57,17 +57,17 @@ export const projectsId: Record<string, Partial<Translatable>> = {
   "d-kantor": {
     tagline: "Satu aplikasi untuk urusan kantor perusahaan Indonesia — dari absensi dan penggajian sampai proyek dan chat tim.",
     summary:
-      "D-Kantor adalah SaaS multi-perusahaan untuk administrasi kantor sehari-hari: absensi GPS/QR dengan shift, cuti dan lembur, persetujuan bertingkat, reimburse dengan foto struk, kasbon, serta penggajian lengkap sesuai aturan Indonesia — iuran BPJS, PPh 21 tarif TER 2024 dengan perhitungan akhir tahun, dan slip gaji PDF. Di atasnya ada board proyek ala Jira, laporan kerja harian, penilaian kinerja KPI/OKR & 360°, serta chat tim ala Discord dengan telepon suara/video dan rapat LiveKit. Siklus SDM dan operasional juga tercakup — rekrutmen ATS dengan halaman karier publik, checklist onboarding/offboarding, dokumen karyawan, manajemen aset, survei engagement, pengadaan, inventaris multi gudang, pengeluaran & anggaran, kontrak, booking ruang, dan basis pengetahuan — ditambah lapisan platform: SSO (Google, Microsoft, OIDC), API publik dengan webhook, kebijakan keamanan lanjutan, pembuat formulir & field kustom tanpa kode, serta berkas transfer massal bank untuk gaji. Setiap perusahaan punya peran, cakupan data, dan log audit sendiri.",
+      "D-Kantor adalah SaaS multi-perusahaan untuk administrasi kantor sehari-hari: absensi GPS/QR dengan shift, cuti dan lembur, persetujuan bertingkat, reimburse dengan foto struk, kasbon, serta penggajian lengkap sesuai aturan Indonesia — iuran BPJS, PPh 21 tarif TER 2024 dengan perhitungan akhir tahun, dan slip gaji PDF. Di atasnya ada board proyek ala Jira, laporan kerja harian, penilaian kinerja KPI/OKR & 360°, serta chat tim ala Discord dengan telepon suara/video dan rapat LiveKit. Siklus SDM dan operasional juga tercakup — rekrutmen ATS dengan halaman karier publik, checklist onboarding/offboarding, dokumen karyawan, manajemen aset, survei engagement, pengadaan, inventaris multi gudang, pengeluaran & anggaran, kontrak, booking ruang, dan basis pengetahuan — ditambah lapisan platform: SSO (Google, Microsoft, OIDC), API publik dengan webhook, kebijakan keamanan lanjutan, pembuat formulir & field kustom tanpa kode, serta berkas transfer massal bank untuk gaji. Setiap perusahaan punya peran, cakupan data, dan log audit sendiri. Privasi jadi bawaan: chat tim terenkripsi end-to-end, nominal gaji terenkripsi di database, dan PDF slip gaji dikunci AES-256. Perusahaan berlangganan dengan satu tarif per karyawan per bulan untuk semua fitur, sementara platform mengelola masa aktif, masa tenggang, dan perpanjangan secara otomatis.",
     role: "Founder — produk, desain sistem, full-stack & DevOps",
     status: "Live · aplikasi web",
-    platforms: ["Web · Ruang kerja karyawan & HR", "Android · sedang dikembangkan"],
+    platforms: ["Web · Ruang kerja karyawan & HR", "Android · Aplikasi karyawan (uji coba)"],
     links: [{ label: "Kunjungi D-Kantor", href: "https://kantor.d-tech.works" }],
     highlights: [
       { value: "Multi-tenant", label: "perusahaan, peran & cakupan data" },
       { value: "PPh 21 TER", label: "penggajian dengan BPJS & pajak akhir tahun" },
       { value: "40+ modul", label: "SDM, operasional & platform" },
       { value: "Realtime", label: "chat tim, telepon & rapat" },
-      { value: "ID / EN", label: "dua bahasa, 2FA, log audit" },
+      { value: "E2EE", label: "chat, gaji & slip gaji terenkripsi" },
     ],
     features: [
       {
@@ -115,14 +115,23 @@ export const projectsId: Record<string, Partial<Translatable>> = {
         desc: "SSO dengan Google Workspace, Microsoft Entra, atau penyedia OIDC lain (PKCE, akun otomatis), API publik baca-saja dengan kunci berizin dan webhook bertanda tangan HMAC, kebijakan password/2FA/IP allowlist/timeout dengan riwayat login, pembuat formulir & field kustom tanpa kode, serta batch pencairan gaji dalam format transfer massal BCA, Mandiri, BNI, atau BRI.",
       },
       {
+        title: "Privat sejak awal",
+        desc: "Chat tim — kanal, DM, dan berkas — terenkripsi end-to-end di web dan mobile (pertukaran kunci X25519, AES-256-GCM, kunci dicadangkan dengan kata sandi chat), sehingga server hanya menyimpan teks sandi, sementara anggota baru tetap bisa membaca riwayat kanal. Nominal gaji terenkripsi di database, dan PDF slip gaji dikunci kata sandi AES-256 berupa tanggal lahir karyawan.",
+      },
+      {
+        title: "Langganan sederhana per karyawan",
+        desc: "Satu tarif per karyawan per bulan dengan semua modul, bisa diatur pemilik platform dan dinegosiasikan per perusahaan. Setiap perusahaan punya masa aktif dengan masa tenggang, riwayat perpanjangan, dan email pengingat; saat langganan habis, akses dijeda tetapi data tetap utuh sampai diperpanjang.",
+      },
+      {
         title: "Dua bahasa sejak awal",
         desc: "Semua layar, email, dan PDF tersedia dalam Bahasa Indonesia dan Inggris sesuai pilihan pengguna.",
       },
     ],
     architecture: [
-      { layer: "Klien", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Aplikasi Flutter (sedang dibuat)"] },
-      { layer: "Backend", items: ["Laravel 12", "Multi-tenant + spatie/permission", "Mesin persetujuan & penjadwal"] },
-      { layer: "Domain", items: ["Penggajian: PPh 21 TER, BPJS, lembur", "Aturan absensi & cuti", "Pengadaan, inventaris & kontrak", "Skor kinerja", "Slip gaji PDF (dompdf)"] },
+      { layer: "Klien", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Aplikasi Flutter (Android)"] },
+      { layer: "Backend", items: ["Laravel 12", "Multi-tenant + spatie/permission", "Mesin persetujuan & penjadwal", "Masa aktif & perpanjangan langganan"] },
+      { layer: "Domain", items: ["Penggajian: PPh 21 TER, BPJS, lembur", "Aturan absensi & cuti", "Pengadaan, inventaris & kontrak", "Skor kinerja", "Slip gaji PDF (dompdf + qpdf AES-256)"] },
+      { layer: "Keamanan", items: ["Chat E2EE: X25519 + HKDF + AES-256-GCM", "Kripto identik di web & Flutter, vektor uji bersama", "Kolom gaji terenkripsi"] },
       { layer: "Integrasi", items: ["SSO OIDC (PKCE)", "REST API publik + kunci berizin", "Webhook bertanda tangan HMAC dengan retry"] },
       { layer: "Realtime", items: ["Laravel Reverb (WebSocket)", "WebRTC + TURN", "Web Push (VAPID)"] },
       { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Test Pest"] },

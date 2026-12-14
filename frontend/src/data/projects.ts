@@ -109,24 +109,24 @@ export const projects: Project[] = [
     sector: "Enterprise",
     tagline: "An all-in-one office suite for Indonesian companies — attendance and payroll to projects and team chat.",
     summary:
-      "D-Kantor is a multi-company SaaS that runs the daily paperwork of an office: GPS/QR attendance with shifts, leave and overtime, multi-level approvals, expense claims with receipt photos, cash advances and a full Indonesian payroll — BPJS contributions, PPh 21 with the 2024 TER rates and year-end reconciliation, and PDF payslips. On top of that sit Jira-style project boards, daily work reports, KPI/OKR and 360° performance reviews, and Discord-style team chat with voice/video calls and LiveKit meetings. It also covers the wider HR and operations cycle — recruitment ATS with a public careers page, onboarding/offboarding checklists, employee documents, asset tracking, engagement surveys, procurement, multi-warehouse inventory, expenses & budgets, contracts, room booking and a knowledge base — plus a platform layer with SSO (Google, Microsoft, OIDC), a public API with webhooks, advanced security policies, no-code form and custom-field builders, and bank bulk-transfer files for payroll. Every company gets its own roles, data scopes and audit log.",
+      "D-Kantor is a multi-company SaaS that runs the daily paperwork of an office: GPS/QR attendance with shifts, leave and overtime, multi-level approvals, expense claims with receipt photos, cash advances and a full Indonesian payroll — BPJS contributions, PPh 21 with the 2024 TER rates and year-end reconciliation, and PDF payslips. On top of that sit Jira-style project boards, daily work reports, KPI/OKR and 360° performance reviews, and Discord-style team chat with voice/video calls and LiveKit meetings. It also covers the wider HR and operations cycle — recruitment ATS with a public careers page, onboarding/offboarding checklists, employee documents, asset tracking, engagement surveys, procurement, multi-warehouse inventory, expenses & budgets, contracts, room booking and a knowledge base — plus a platform layer with SSO (Google, Microsoft, OIDC), a public API with webhooks, advanced security policies, no-code form and custom-field builders, and bank bulk-transfer files for payroll. Every company gets its own roles, data scopes and audit log. Privacy is built in: team chat is end-to-end encrypted, salary figures are encrypted at rest and payslip PDFs are locked with AES-256. Companies subscribe at one flat per-employee monthly rate with every feature included, while the platform tracks active periods, grace days and renewals automatically.",
     role: "Founder — product, system design, full-stack & DevOps",
     status: "Live · web app",
-    platforms: ["Web · Employee & HR workspace", "Android · in development"],
-    tech: ["Laravel 12", "Inertia.js", "React 19", "TypeScript", "Tailwind CSS 4", "Laravel Reverb", "WebRTC", "LiveKit", "OpenID Connect", "Web Push", "MySQL 8", "Pest", "Docker"],
+    platforms: ["Web · Employee & HR workspace", "Android · Employee app (pilot)"],
+    tech: ["Laravel 12", "Inertia.js", "React 19", "TypeScript", "Tailwind CSS 4", "Flutter", "Laravel Reverb", "WebRTC", "LiveKit", "OpenID Connect", "End-to-end encryption", "Web Push", "MySQL 8", "Pest", "Docker"],
     links: [{ label: "Visit D-Kantor", href: "https://kantor.d-tech.works" }],
     seo: {
       alternateName: ["DKantor", "D Kantor"],
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      keywords: ["D-Kantor", "aplikasi HRIS", "aplikasi absensi", "aplikasi penggajian", "PPh 21 TER", "BPJS", "aplikasi manajemen proyek", "penilaian kinerja KPI OKR", "chat kantor", "HR software Indonesia", "aplikasi rekrutmen ATS", "aplikasi inventaris", "aplikasi pengadaan barang", "SSO karyawan"],
+      keywords: ["D-Kantor", "aplikasi HRIS", "aplikasi absensi", "aplikasi penggajian", "PPh 21 TER", "BPJS", "aplikasi manajemen proyek", "penilaian kinerja KPI OKR", "chat kantor", "HR software Indonesia", "aplikasi rekrutmen ATS", "aplikasi inventaris", "aplikasi pengadaan barang", "SSO karyawan", "chat kantor terenkripsi end-to-end", "slip gaji berkata sandi", "HRIS langganan per karyawan"],
     },
     highlights: [
       { value: "Multi-tenant", label: "companies, roles & data scopes" },
       { value: "PPh 21 TER", label: "payroll with BPJS & year-end tax" },
       { value: "40+ modules", label: "HR, operations & platform" },
       { value: "Realtime", label: "team chat, calls & meetings" },
-      { value: "ID / EN", label: "bilingual, 2FA, audit log" },
+      { value: "E2EE", label: "encrypted chat, salaries & payslips" },
     ],
     features: [
       {
@@ -174,14 +174,23 @@ export const projects: Project[] = [
         desc: "SSO with Google Workspace, Microsoft Entra or any OIDC provider (PKCE, auto-provisioning), a read-only public API with scoped keys and HMAC-signed webhooks, password/2FA/IP-allowlist/idle-timeout policies with sign-in history, no-code form and custom-field builders, and payroll disbursement batches exported as BCA, Mandiri, BNI or BRI bulk-transfer files.",
       },
       {
+        title: "Private by default",
+        desc: "Team chat — channels, DMs and files — is end-to-end encrypted on web and mobile (X25519 key exchange, AES-256-GCM, keys backed up under a chat passphrase), so the server only ever stores ciphertext while new members can still read channel history. Salary amounts are encrypted at rest, and payslip PDFs are AES-256 password-protected with the employee's date of birth.",
+      },
+      {
+        title: "Simple per-seat subscription",
+        desc: "One flat rate per employee per month with every module included, adjustable by the platform owner and negotiable per company. Each company has an active period with a grace window, renewal history and reminder emails; when a subscription lapses, access pauses but the data stays intact until it is renewed.",
+      },
+      {
         title: "Bilingual by design",
         desc: "Every screen, email and PDF is available in Bahasa Indonesia and English, following the user's choice.",
       },
     ],
     architecture: [
-      { layer: "Client", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Flutter app (in progress)"] },
-      { layer: "Backend", items: ["Laravel 12", "Multi-tenant scopes + spatie/permission", "Approval engine & scheduler"] },
-      { layer: "Domain", items: ["Payroll: PPh 21 TER, BPJS, overtime", "Attendance & leave rules", "Procurement, inventory & contracts", "Performance scoring", "PDF payslips (dompdf)"] },
+      { layer: "Client", items: ["Inertia + React 19 (TypeScript)", "Tailwind CSS 4 + shadcn/ui", "Flutter app (Android)"] },
+      { layer: "Backend", items: ["Laravel 12", "Multi-tenant scopes + spatie/permission", "Approval engine & scheduler", "Subscription periods & renewals"] },
+      { layer: "Domain", items: ["Payroll: PPh 21 TER, BPJS, overtime", "Attendance & leave rules", "Procurement, inventory & contracts", "Performance scoring", "PDF payslips (dompdf + qpdf AES-256)"] },
+      { layer: "Security", items: ["E2EE chat: X25519 + HKDF + AES-256-GCM", "Identical crypto on web & Flutter, shared test vectors", "Encrypted salary columns"] },
       { layer: "Integrations", items: ["OIDC SSO (PKCE)", "Public REST API + scoped keys", "HMAC-signed webhooks with retries"] },
       { layer: "Realtime", items: ["Laravel Reverb (WebSocket)", "WebRTC + TURN", "Web Push (VAPID)"] },
       { layer: "Data & infra", items: ["MySQL 8", "Docker + Caddy (HTTPS)", "Pest test suite"] },
